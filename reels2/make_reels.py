@@ -291,7 +291,7 @@ def chunks():
                 out.append(cur)
                 cur = []
             cur.append(item)
-            if (toks[i][-1] in ".,:?!—" and len(cur) >= 2) or len(cur) >= 4:
+            if toks[i][-1] in ".?!" or (toks[i][-1] in ",:—" and len(cur) >= 2) or len(cur) >= 4:
                 out.append(cur)
                 cur = []
         if cur:
@@ -414,7 +414,7 @@ def build_audio(wav_path):
         amb = amb[: int(sc["dur"] * SR)]
         fade = np.minimum(1, np.minimum(np.arange(len(amb)) / (0.08 * SR), (len(amb) - np.arange(len(amb))) / (0.08 * SR)))
         mix[i0:i0 + len(amb)] += amb * fade[:, None] * db(8)
-        v = decode_audio(HERE / "voice" / f"{sc['key']}.mp3")
+        v = decode_audio(HERE / "voice" / f"{sc['key']}.wav")
         voice[i0:i0 + len(v)] += v[: n - i0]
     # нормалізація голосу
     voice *= 0.5 / (np.max(np.abs(voice)) + 1e-9)
