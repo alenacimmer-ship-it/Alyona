@@ -33,6 +33,28 @@ POLISH = ("highpass=f=80,deesser=i=0.3,"
           "acompressor=threshold=-20dB:ratio=2:attack=15:release=200,"
           "equalizer=f=200:t=q:w=1:g=1.5")
 
+SEEDS = [7, 11, 23, 42, 77, 101]
+_ASR = None
+
+
+def norm(t):
+    return re.sub(r"[^а-яіїєґ]", "", t.lower().replace("ё", "е"))
+
+
+def clarity(x, sr, text):
+    """Наскільки точно Whisper розпізнає фразу (0..1)."""
+    global _ASR
+    import difflib
+    from faster_whisper import WhisperModel
+    if _ASR is None:
+        _ASR = WhisperModel("medium", device="cpu", compute_type="int8", cpu_threads=4)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                          "-ar", "16000", "-f", "f32le", "-"], input=x.tobytes(), capture_output=True).stdout
+    segs, _ = _ASR.transcribe(np.frombuffer(raw, np.float32), language="uk", beam_size=5)
+    heard = " ".join(s_.text.strip() for s_ in segs)
+    return difflib.SequenceMatcher(None, norm(text), norm(heard)).ratio(), heard
+
+
 VOWELS = set("аеєиіїоуюяАЕЄИІЇОУЮЯ")
 
 
@@ -53,7 +75,27 @@ def trim(x, sr, thr_db=-40):
 
 def main():
     from TTS.tts.configs.xtts_config import XttsConfig
+    import TTS.tts.models.xtts as xtts_mod
     from TTS.tts.models.xtts import Xtts
+
+    def ffmpeg_load(path, sampling_rate):  # замість torchaudio/torchcodec
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-ac", "1", "-ar", str(sampling_rate),
+                              "-f", "f32le", "-"], capture_output=True, check=True).stdout
+        a = torch.from_numpy(np.frombuffer(raw, np.float32).copy())[None]
+        return a.clamp_(-1, 1)
+
+    xtts_mod.load_audio = ffmpeg_load
+
+    from TTS.tts.layers.xtts import tokenizer as tok_mod
+    _orig_pre = tok_mod.VoiceBpeTokenizer.preprocess_text
+
+    def preprocess_uk(self, txt, lang):  # бібліотека не знає «uk» — проста нормалізація
+        if lang == "uk":
+            txt = txt.lower().replace("’", "'").replace("ʼ", "'").replace("«", "").replace("»", "")
+            return re.sub(r"\s+", " ", txt).strip()
+        return _orig_pre(self, txt, lang)
+
+    tok_mod.VoiceBpeTokenizer.preprocess_text = preprocess_uk
 
     torch.set_num_threads(4)
     cfg = XttsConfig()
@@ -69,17 +111,27 @@ def main():
     only = sys.argv[1:] or list(SCENES)
     res = {r["key"]: r for r in json.loads((HERE / "timings.json").read_text())} \
         if (HERE / "timings.json").exists() else {}
+    log = []
     for key in only:
         parts, words, t = [np.zeros(int(0.08 * sr), np.float32)], [], 0.08
         for text, rate, pitch, vol, gap in SCENES[key]:
             # «Темп» edge-tts → speed XTTS (м'яко, без крайнощів)
             r = int(rate.replace("%", "")) / 100
             speed = float(np.clip(1.0 + r * 0.6, 0.85, 1.05))
-            torch.manual_seed(7)
-            o = model.inference(text, "uk", lat, spk, temperature=0.6, length_penalty=1.0,
-                                repetition_penalty=5.0, top_k=40, top_p=0.85, speed=speed,
-                                enable_text_splitting=False)
-            x = trim(np.asarray(o["wav"], np.float32), sr)
+            best = None
+            for seed in SEEDS:
+                torch.manual_seed(seed)
+                o = model.inference(text, "uk", lat, spk, temperature=0.45, length_penalty=1.0,
+                                    repetition_penalty=6.0, top_k=30, top_p=0.8, speed=speed,
+                                    enable_text_splitting=False)
+                cand = trim(np.asarray(o["wav"], np.float32), sr)
+                score, heard = clarity(cand, sr, text)
+                if best is None or score > best[0]:
+                    best = (score, cand, heard, seed)
+                if score >= 0.97:
+                    break
+            score, x, heard, seed = best
+            log.append({"scene": key, "text": text, "heard": heard, "score": round(score, 3), "seed": seed})
             ws = re.findall(r"[\w'’ʼ-]+", text)
             syl = np.array([syllables(w) for w in ws], float)
             dur = len(x) / sr - 0.1
@@ -88,13 +140,14 @@ def main():
                 words.append({"w": w, "t0": t + a + 0.03, "t1": t + b})
             parts += [x, np.zeros(int(gap * sr), np.float32)]
             t += len(x) / sr + gap
-            print(f"  {key}: «{text}» {len(x) / sr:.2f} с", flush=True)
+            print(f"  {key}: «{text}» → «{heard}» ({score:.2f}) {len(x) / sr:.2f} с", flush=True)
         audio = np.concatenate(parts + [np.zeros(int(0.15 * sr), np.float32)])
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-",
                         "-af", POLISH, "-ar", str(SR_OUT), str(OUT / f"{key}.wav")],
                        input=audio.tobytes(), check=True)
         res[key] = {"key": key, "text": " ".join(p[0] for p in SCENES[key]), "words": words}
         print(key, f"{len(audio) / sr:.2f} с", flush=True)
+    (HERE / "voice_clarity.json").write_text(json.dumps(log, ensure_ascii=False, indent=1))
     (HERE / "timings.json").write_text(json.dumps([res[k] for k in SCENES if k in res], ensure_ascii=False,
                                                   indent=1))
 
