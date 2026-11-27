@@ -29,7 +29,10 @@ SAFE = g.SAFE
 OUT = ROOT / "reels_alyonatsymmer_video.mp4"
 SRC_DIR = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE / "src"
 
-TIM = {s["key"]: s for s in json.loads((HERE / "timings.json").read_text())}
+# Режим без голосу: ролик без озвучки, ритм — за таймінгами ніжної версії (timings_polina.json)
+NO_VOICE = "--with-voice" not in sys.argv
+TIM_FILE = HERE / ("timings_polina.json" if NO_VOICE else "timings.json")
+TIM = {s["key"]: s for s in json.loads(TIM_FILE.read_text())}
 
 # сцена: кліп, старт у кліпі, кінець у кліпі (тривалість сцени = кінець озвучки + пауза)
 TAIL = {"s1": 0.55, "s2": 0.5, "s3": 0.5, "s4": 0.6, "s5": 1.1}
@@ -327,9 +330,10 @@ def render_sub(frame, t):
         for wi, (w, ww) in enumerate(zip(c, ws)):
             nxt = c[wi + 1]["t0"] if wi + 1 < len(c) else w["t1"] + 0.25
             active = w["t0"] - 0.02 <= t < max(w["t1"], nxt - 0.02)
+            active = active and not NO_VOICE  # без голосу — звичайні субтитри
             if active:
                 d.rounded_rectangle((cx - 10, y0 + 12, cx + ww + 10, y0 + h - 12), 16, fill=g.TAG_BG + (255,))
-            col = g.TAG_TEXT if active else (g.WHITE if t >= w["t0"] else (205, 218, 230))
+            col = g.TAG_TEXT if active else (g.WHITE if (t >= w["t0"] or NO_VOICE) else (205, 218, 230))
             d.text((cx, y0 + h / 2 + 2), w["txt"].upper(), font=F_SUB, fill=col, anchor="lm")
             cx += ww + sp
         if p < 1:
@@ -445,12 +449,18 @@ def build_audio(wav_path):
     voice = np.zeros((n, 2), np.float32)
     for sc in SCENES:
         i0 = int(sc["start"] * SR)
+        if NO_VOICE:
+            continue
         v = decode_audio(HERE / "voice" / f"{sc['key']}.wav")[: n - i0]
         voice[i0:i0 + len(v)] += v
-    peak_lin = np.max(np.abs(voice))
-    v_rms = rms_db(voice, gate=peak_lin * 0.03)
-    voice *= db(VOICE_RMS_DB - v_rms)
-    v_peak = np.max(np.abs(voice))
+    if NO_VOICE:
+        voice[:] = 0
+        v_peak = db(VOICE_RMS_DB + 12)  # умовний пік «голосу» як опорний рівень для SFX
+    else:
+        peak_lin = np.max(np.abs(voice))
+        v_rms = rms_db(voice, gate=peak_lin * 0.03)
+        voice *= db(VOICE_RMS_DB - v_rms)
+        v_peak = np.max(np.abs(voice))
 
     sfx = np.zeros_like(voice)
     seed = 0
@@ -467,7 +477,8 @@ def build_audio(wav_path):
 
     music, src = music_track(n)
     full = music[int(1.0 * SR):max(int(1.0 * SR) + 1, n - int(MUSIC_FADE_OUT * SR))]
-    music *= db(VOICE_RMS_DB + MUSIC_REL_DB - rms_db(full))
+    # без голосу музика — основна доріжка (−20 dB RMS), SFX 35% поверх неї
+    music *= db((VOICE_RMS_DB if NO_VOICE else VOICE_RMS_DB + MUSIC_REL_DB) - rms_db(full))
 
     out = (voice + sfx + music).astype(np.float32)
     raw = HERE / "_pre.wav"
@@ -476,12 +487,12 @@ def build_audio(wav_path):
     meas = subprocess.run(["ffmpeg", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"],
                           capture_output=True, text=True).stderr
     lufs = float([l for l in meas.splitlines() if l.strip().startswith("I:")][-1].split()[1])
-    gain = TARGET_LUFS - lufs  # одне статичне підсилення — баланс доріжок не змінюється
+    gain = (-16.0 if NO_VOICE else TARGET_LUFS) - lufs  # одне статичне підсилення — баланс доріжок не змінюється
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
                     f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=5:release=60:level=disabled",
                     str(wav_path)], check=True)
     raw.unlink(missing_ok=True)
-    return {"music_source": src, "voice_rms_db": VOICE_RMS_DB,
+    return {"music_source": src, "voice": not NO_VOICE, "voice_rms_db": VOICE_RMS_DB,
             "music_rel_db": round(rms_db(full * db(VOICE_RMS_DB + MUSIC_REL_DB - rms_db(full))) - VOICE_RMS_DB, 1),
             "sfx_peak_rel": SFX_REL, "master_gain_db": round(gain, 2)}
 
