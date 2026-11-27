@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFilter
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "reels"))
+sys.path.insert(0, str(HERE))
 import generate_reels as g  # noqa: E402  фірмові примітиви: шрифти, плашки, іконки
 
 W, H, FPS, SR = 1080, 1920, 30, 48_000
@@ -403,52 +404,101 @@ def db(x):
     return 10 ** (x / 20)
 
 
+MUSIC_DIR = HERE / "music"
+VOICE_RMS_DB = -20.0   # «100%»: середня гучність мовлення
+SFX_REL = 0.35         # SFX: 35% від піку голосу
+MUSIC_REL_DB = -22.0   # музика ≈ 12–15% (−22 dB відносно голосу)
+MUSIC_FADE_OUT = 1.5
+TARGET_LUFS = -14.0
+
+
+def rms_db(x, gate=None):
+    m = np.abs(x).mean(axis=1) if x.ndim == 2 else np.abs(x)
+    if gate is not None:  # лише ділянки, де звучить мова
+        win = int(0.05 * SR)
+        env = np.convolve(m, np.ones(win) / win, "same")
+        x = x[env > gate]
+    return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-12)
+
+
+def music_track(n):
+    files = sorted(p for p in MUSIC_DIR.glob("track.*")) if MUSIC_DIR.exists() else []
+    if files:
+        m = decode_audio(files[0])
+        src = files[0].name
+    else:
+        from music_gen import ambient
+        m = ambient(n / SR + 0.5, SR)
+        src = "generated (music_gen.py)"
+    if len(m) < n:  # зациклити з кросфейдом
+        reps = int(np.ceil(n / len(m))) + 1
+        m = np.concatenate([m] * reps)
+    m = m[:n].copy()
+    t = np.arange(n) / SR
+    fade = np.clip(t / 1.0, 0, 1) * np.clip((TOTAL - t) / MUSIC_FADE_OUT, 0, 1)
+    return m * fade[:, None], src
+
+
 def build_audio(wav_path):
-    n = int(TOTAL * SR) + SR
-    mix = np.zeros((n, 2), np.float32)
-    voice = np.zeros_like(mix)
+    """Голос 100% • SFX 35% • музика −22 dB. Шум оригінальних кліпів прибрано повністю."""
+    n = int(round(TOTAL * SR))
+    voice = np.zeros((n, 2), np.float32)
     for sc in SCENES:
         i0 = int(sc["start"] * SR)
-        # шум кафе з самого кліпу
-        amb = decode_audio(find_src(sc["clip"]), sc["a"], sc["b"], sc["speed"])
-        amb = amb[: int(sc["dur"] * SR)]
-        fade = np.minimum(1, np.minimum(np.arange(len(amb)) / (0.08 * SR), (len(amb) - np.arange(len(amb))) / (0.08 * SR)))
-        mix[i0:i0 + len(amb)] += amb * fade[:, None] * db(8)
-        v = decode_audio(HERE / "voice" / f"{sc['key']}.wav")
-        voice[i0:i0 + len(v)] += v[: n - i0]
-    # нормалізація голосу
-    voice *= 0.5 / (np.max(np.abs(voice)) + 1e-9)
-    # SFX (тихіше, щоб не перебивати голос)
+        v = decode_audio(HERE / "voice" / f"{sc['key']}.wav")[: n - i0]
+        voice[i0:i0 + len(v)] += v
+    peak_lin = np.max(np.abs(voice))
+    v_rms = rms_db(voice, gate=peak_lin * 0.03)
+    voice *= db(VOICE_RMS_DB - v_rms)
+    v_peak = np.max(np.abs(voice))
+
+    sfx = np.zeros_like(voice)
     seed = 0
     for e in ELEMENTS:
         if e.sfx is None:
             continue
         seed += 1
-        clip = g.sfx_whoosh(seed=seed) * 0.55 if e.sfx == "whoosh" else g.sfx_click(seed=seed) * 0.7
+        clip = g.sfx_whoosh(seed=seed) if e.sfx == "whoosh" else g.sfx_click(seed=seed)
+        clip = clip / (np.max(np.abs(clip)) + 1e-9) * v_peak * SFX_REL
         st = e.t_in - 0.12 if e.sfx == "whoosh" else e.t_in + 0.08
         i0 = max(0, int(st * SR))
         i1 = min(n, i0 + len(clip))
-        mix[i0:i1] += clip[: i1 - i0] * 0.6
-    out = mix + voice
-    out = out[: int(TOTAL * SR)]
-    out = np.tanh(out * 1.2) / 1.2
-    out *= 0.9 / np.max(np.abs(out))
+        sfx[i0:i1] += clip[: i1 - i0]
+
+    music, src = music_track(n)
+    full = music[int(1.0 * SR):max(int(1.0 * SR) + 1, n - int(MUSIC_FADE_OUT * SR))]
+    music *= db(VOICE_RMS_DB + MUSIC_REL_DB - rms_db(full))
+
+    out = (voice + sfx + music).astype(np.float32)
+    raw = HERE / "_pre.wav"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-",
-                    str(wav_path)], input=out.astype(np.float32).tobytes(), check=True)
+                    str(raw)], input=out.tobytes(), check=True)
+    meas = subprocess.run(["ffmpeg", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    lufs = float([l for l in meas.splitlines() if l.strip().startswith("I:")][-1].split()[1])
+    gain = TARGET_LUFS - lufs  # одне статичне підсилення — баланс доріжок не змінюється
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"volume={gain:.2f}dB,alimiter=limit=0.84:attack=5:release=60:level=disabled",
+                    str(wav_path)], check=True)
+    raw.unlink(missing_ok=True)
+    return {"music_source": src, "voice_rms_db": VOICE_RMS_DB,
+            "music_rel_db": round(rms_db(full * db(VOICE_RMS_DB + MUSIC_REL_DB - rms_db(full))) - VOICE_RMS_DB, 1),
+            "sfx_peak_rel": SFX_REL, "master_gain_db": round(gain, 2)}
 
 
 def main():
     build_overlays()
     wav = HERE / "_mix.wav"
-    build_audio(wav)
-    layout = {"safe": SAFE, "size": [W, H], "duration": TOTAL,
+    mixinfo = build_audio(wav)
+    print("Мікс:", mixinfo)
+    layout = {"mix": mixinfo, "safe": SAFE, "size": [W, H], "duration": TOTAL,
               "scenes": [{k: v for k, v in s.items()} for s in SCENES],
               "elements": [{"name": e.name, "box": [e.x, e.y, e.x + e.img.width, e.y + e.img.height],
                             "text": e.is_text} for e in ELEMENTS]}
     enc = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
          "-i", "-", "-i", str(wav), "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+         "-profile:v", "high", "-c:a", "aac", "-b:a", "192k",
          "-ar", str(SR), "-movflags", "+faststart", "-shortest", str(OUT)], stdin=subprocess.PIPE)
     i = 0
     for sc in SCENES:
