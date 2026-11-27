@@ -33,7 +33,8 @@ POLISH = ("highpass=f=80,deesser=i=0.3,"
           "acompressor=threshold=-20dB:ratio=2:attack=15:release=200,"
           "equalizer=f=200:t=q:w=1:g=1.5")
 
-SEEDS = [7, 11, 23, 42, 77, 101]
+SEEDS = [7, 11, 23, 42, 77, 101, 5, 13, 31, 57, 89, 144]
+CACHE = HERE / "voice_cache"  # обрані варіанти фраз (не в git)
 _ASR = None
 
 
@@ -117,9 +118,15 @@ def main():
         for text, rate, pitch, vol, gap in SCENES[key]:
             # «Темп» edge-tts → speed XTTS (м'яко, без крайнощів)
             r = int(rate.replace("%", "")) / 100
-            speed = float(np.clip(1.0 + r * 0.6, 0.85, 1.05))
+            speed = float(np.clip(1.08 + r * 0.5, 0.98, 1.12))
+            import hashlib
+            hkey = hashlib.md5(f"{text}|{speed}".encode()).hexdigest()[:12]
+            cf = CACHE / f"{hkey}.npz"
             best = None
-            for seed in SEEDS:
+            if cf.exists():
+                d = np.load(cf, allow_pickle=True)
+                best = (float(d["score"]), d["x"], str(d["heard"]), int(d["seed"]))
+            for seed in ([] if best and best[0] >= 0.95 else SEEDS):
                 torch.manual_seed(seed)
                 o = model.inference(text, "uk", lat, spk, temperature=0.45, length_penalty=1.0,
                                     repetition_penalty=6.0, top_k=30, top_p=0.8, speed=speed,
@@ -131,6 +138,8 @@ def main():
                 if score >= 0.97:
                     break
             score, x, heard, seed = best
+            CACHE.mkdir(exist_ok=True)
+            np.savez(cf, x=x, score=score, heard=heard, seed=seed)
             log.append({"scene": key, "text": text, "heard": heard, "score": round(score, 3), "seed": seed})
             ws = re.findall(r"[\w'’ʼ-]+", text)
             syl = np.array([syllables(w) for w in ws], float)
