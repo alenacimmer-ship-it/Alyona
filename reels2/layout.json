@@ -1,4 +1,11 @@
 {
+ "mix": {
+  "music_source": "generated (music_gen.py)",
+  "voice_rms_db": -20.0,
+  "music_rel_db": -22.0,
+  "sfx_peak_rel": 0.35,
+  "master_gain_db": 4.8
+ },
  "safe": {
   "left": 60,
   "top": 160,
