@@ -29,3 +29,8 @@ h2 i{color:var(--blue)}
 .desc{margin-top:12px;font-size:26px;letter-spacing:.1em;font-weight:300;line-height:1.45;color:var(--muted)}
 .photo .desc{color:#d9dfee}
 .pill{display:inline-block;border:1.5px solid #9fb8ffaa;border-radius:40px;padding:12px 28px;font-size:22px;letter-spacing:.3em;color:var(--blue)}
+#s1 .dim{background:linear-gradient(180deg,#0b123040 0,#0b123030 28%,#0b123099 48%,#0b1230e6 75%,#0b1230f2 100%);backdrop-filter:none}
+#s1 .cover.center{top:auto;bottom:100px;transform:none}
+#s1 h1{font-size:104px}
+#s1 .tag{margin-bottom:34px}
+#s1 .sub{margin-top:34px}
