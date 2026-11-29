@@ -23,8 +23,7 @@ T={
 S=[ # (tag, title, sub, apps, photo)
  ('ідеї','Ідеї та сценарії','Звідки беру натхнення і як пишу тексти',[('claude','Claude','сценарії reels, хуки та підписи моїм голосом'),('gpt','ChatGPT','мозковий штурм ідей, контент-план на місяць'),('pin','Pinterest','референси, естетика та мудборди'),('notes','Notes','банк ідей, який завжди під рукою')],None),
  ('ai','ШІ, який думає разом зі мною','Коли потрібен другий погляд',[('ds','DeepSeek','аналіз трендів, структура довгих постів'),('grok','Grok','свіжі тренди з X та генерація картинок'),('banana','Banana Pro','AI-візуали, обкладинки, зміна фону')],None),
- ('зйомка','Знімаю красиво','',[('fcc','Final Cut Camera','ручні налаштування: фокус, експозиція'),('garmash','Garmash','суфлер — говорю в камеру без шпаргалок')],'red'),
- ('фото','Обробка фото','Єдиний стиль профілю',[('lr','Lightroom','мої пресети та кольорокорекція'),('tezza','Tezza','естетичні фільтри для фото й відео'),('meitu','Meitu · Peachy','делікатна ретуш обличчя та фігури'),('remini','Remini','покращую якість старих фото')],None),
+ ('фото','Обробка фото','Єдиний стиль профілю',[('meitu','Meitu · Peachy','делікатна ретуш обличчя та фігури'),('remini','Remini','покращую якість старих фото')],None),
  ('монтаж','Монтаж відео','Reels за 15 хвилин',[('edits','Edits','швидкий монтаж reels і трендові переходи'),('vn','VN','детальний монтаж, субтитри, музика'),('garmash','Garmash','фільтри та кольорокорекція для відео')],None),
  ('дизайн','Дизайн і верстка','Каруселі, сторіз, обкладинки',[('canva','Canva','каруселі, обкладинки reels, шаблони сторіз'),('figma','Figma','візуал профілю та складніші макети'),('layout','Layout','колажі з кількох фото за секунди')],None),
  ('ресурси','Стоки та реклама','Коли контенту мало',[('px','Pixabay','безкоштовні відео, фото та музика'),('ads','Ads Manager','запуск реклами та статистика')],None),
@@ -33,9 +32,9 @@ css=open('style.css').read()
 head='<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>'
 out=[head]
 def rows(apps): return ''.join(f'<div class="app"><div class="tile" style="{T[k][0]}">{T[k][1]}</div><div><div class="name">{nm}</div><div class="desc">{d}</div></div></div>' for k,nm,d in apps)
-num=lambda n:f'<div class="num">{n:02d} / 09</div>'
+num=lambda n:f'<div class="num">{n:02d} / 08</div>'
 out.append(f'''<section class="slide photo" id="s1" style="background-image:url(img/sun.jpg)">{num(1)}
-<div class="panel"><span class="pill">контент-кіт</span><h1>Додатки, без яких я не створюю контент</h1><div class="line"></div>
+<div class="panel"><h1 style="margin-top:0">Додатки, без яких я не створюю контент</h1><div class="line"></div>
 <div class="lead">Збережи, щоб потім не шукати →</div></div></section>''')
 for n,(tag,title,sub,apps,ph) in enumerate(S,start=2):
     if ph:
@@ -44,7 +43,7 @@ for n,(tag,title,sub,apps,ph) in enumerate(S,start=2):
     else:
         out.append(f'''<section class="slide blue" id="s{n}">{num(n)}<div class="content"><span class="pill">{tag}</span><h2>{title}</h2><div class="line"></div>
 <div class="lead">{sub}</div><div class="apps n{len(apps)}">{rows(apps)}</div></div><div class="foot">♡ збережи · гортай →</div></section>''')
-out.append(f'''<section class="slide photo" id="s9" style="background-image:url(img/white.jpg)">{num(9)}
+out.append(f'''<section class="slide photo" id="s8" style="background-image:url(img/white.jpg)">{num(8)}
 <div class="panel"><span class="pill">а тепер ти</span><h1>Який додаток ти б додала у цей список?</h1><div class="line"></div>
 <div class="lead">Напиши в коментарях ↓ і збережи, щоб не загубити</div></div></section></body></html>''')
 open('carousel.html','w').write('\n'.join(out))
