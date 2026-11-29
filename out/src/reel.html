@@ -1,0 +1,130 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:500;src:url(assets/montserrat-cyrillic-500-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:M;font-weight:500;src:url(assets/montserrat-latin-500-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF,U+2190-21FF}
+@font-face{font-family:M;font-weight:700;src:url(assets/montserrat-cyrillic-700-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:M;font-weight:700;src:url(assets/montserrat-latin-700-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF,U+2190-21FF}
+@font-face{font-family:M;font-weight:800;src:url(assets/montserrat-cyrillic-800-normal.woff2);unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:M;font-weight:800;src:url(assets/montserrat-latin-800-normal.woff2);unicode-range:U+0000-03FF,U+2000-20FF,U+2190-21FF}
+@font-face{font-family:P;font-style:italic;font-weight:500;src:url(assets/playfair-display-cyrillic-500-italic.woff2);unicode-range:U+0400-04FF}
+@font-face{font-family:P;font-style:italic;font-weight:500;src:url(assets/playfair-display-latin-500-italic.woff2);unicode-range:U+0000-03FF,U+2000-20FF}
+html,body{margin:0;padding:0}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;
+  background:linear-gradient(180deg,#E3F2FC 0%,#B3DEF8 100%);font-family:M}
+.scene{position:absolute;inset:0;display:none}
+.title{position:absolute;left:60px;right:60px;text-align:center;font-weight:800;color:#06172E;
+  font-size:84px;line-height:1.14;letter-spacing:-1px;transform-origin:50% 60%}
+.title i{font-family:P;font-style:italic;font-weight:500;color:#0F4C81;font-size:1.1em;letter-spacing:0}
+.pl{position:absolute;left:50%;background:#0F4C81;color:#fff;font-weight:700;font-size:50px;line-height:1.2;
+  padding:24px 40px;border-radius:26px;white-space:nowrap;box-shadow:0 16px 34px rgba(6,23,46,.30);
+  transform-origin:50% 50%}
+.zoom{position:absolute;inset:0;transform-origin:50% 40%}
+.card{position:absolute;left:240px;width:600px;filter:drop-shadow(0 22px 36px rgba(2,44,80,.28))}
+#gifbox{position:absolute;left:90px;top:150px;width:900px;height:675px;border-radius:40px;overflow:hidden;
+  box-shadow:0 22px 44px rgba(2,44,80,.30);outline:6px solid #fff;outline-offset:0}
+#gif{width:900px;height:675px;display:block}
+#nick{position:absolute;left:0;right:0;top:1360px;text-align:center;font-weight:700;font-size:56px;color:#022C50}
+</style></head>
+<body><div id="stage">
+
+<div class="scene" id="s1">
+  <div class="zoom"><div id="gifbox"><canvas id="gif" width="900" height="675"></canvas></div></div>
+  <div class="title" style="top:900px">Реклама є,<br>а заявок <i>немає</i>?</div>
+  <div class="pl" data-t="1.3" style="top:1220px">Розбираю на прикладі йога-студії</div>
+</div>
+
+<div class="scene" id="s2">
+  <div class="zoom"><img class="card" src="assets/card1.png" style="top:390px"></div>
+  <div class="title" style="top:210px">Ось <i>чому</i></div>
+  <div class="pl" data-t="4.0" data-until="5.3" style="top:1330px">Людина бачить ціну…</div>
+  <div class="pl" data-t="5.3" style="top:1330px">…і думає «колись потім»</div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="zoom"><img class="card" src="assets/card1.png" style="top:390px">
+    <svg width="1080" height="1920" style="position:absolute;left:0;top:0">
+      <line id="x1" x1="300" y1="470" x2="780" y2="1190" stroke="#06172E" stroke-width="30" stroke-linecap="round"/>
+      <line id="x2" x1="780" y1="470" x2="300" y2="1190" stroke="#06172E" stroke-width="30" stroke-linecap="round"/>
+    </svg></div>
+  <div class="title" style="top:150px;font-size:76px">Проблема не в таргеті,<br>а в <i>офері</i></div>
+  <div class="pl" data-t="8.5" style="top:1300px;text-align:center">Немає причини прийти<br>саме зараз</div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="zoom"><img class="card" src="assets/card3.png" style="top:360px"></div>
+  <div class="title" style="top:190px">Було → <i>Стало</i></div>
+  <div class="pl" data-t="11.0" data-until="12.4" style="top:1340px">Перше заняття — 99 грн</div>
+  <div class="pl" data-t="12.4" data-until="13.8" style="top:1340px">Тільки до неділі</div>
+  <div class="pl" data-t="13.8" style="top:1340px">+ розбір постави в подарунок</div>
+</div>
+
+<div class="scene" id="s5">
+  <div class="zoom">
+    <img src="assets/mat.png" style="position:absolute;left:400px;top:330px;width:720px">
+    <img src="assets/stretch.png" style="position:absolute;left:60px;top:360px;width:660px">
+  </div>
+  <div class="title" style="top:150px;font-size:76px">Та сама реклама —<br>інша <i>причина</i> прийти</div>
+  <div class="pl" data-t="16.2" style="top:1030px">Дешевий перший крок</div>
+  <div class="pl" data-t="17.3" style="top:1162px">+ дедлайн</div>
+  <div class="pl" data-t="18.4" style="top:1294px">= запис зараз, а не «колись»</div>
+</div>
+
+<div class="scene" id="s6">
+  <div class="zoom">
+    <div style="position:absolute;left:250px;top:450px;width:580px;height:580px;border-radius:50%;
+      background:rgba(255,255,255,.55);box-shadow:0 20px 50px rgba(2,44,80,.16)"></div>
+    <img src="assets/emoji.png" style="position:absolute;left:320px;top:520px;width:440px">
+  </div>
+  <div class="title" style="top:150px">Хочеш, розберу<br><i>твій</i> офер?</div>
+  <div class="pl" data-t="20.8" style="top:1120px">Пиши «ОФЕР» у директ</div>
+  <div id="nick">@alyonatsymmer</div>
+</div>
+
+</div>
+<script>
+let SC=[],CFG={};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const outCubic=x=>1-Math.pow(1-x,3);
+const outBack=(x,c=1.70158)=>{const c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+// GIF frames
+const gifFrames=[];let gifDur=[];
+window.loadAll=async()=>{
+  CFG=await (await fetch('cfg.json')).json(); SC=CFG.scenes;
+  for(const [id,ts] of Object.entries(CFG.plaques)){const pls=[...document.querySelectorAll('#'+id+' .pl')];
+    pls.forEach((pl,i)=>{pl.dataset.t=ts[i]; if(pl.dataset.until) pl.dataset.until=ts[i+1];});}
+  gifDur=await (await fetch('assets/gif/durs.json')).json();
+  await Promise.all(gifDur.map((d,i)=>new Promise(r=>{const im=new Image();im.onload=r;
+    im.src='assets/gif/'+String(i).padStart(3,'0')+'.jpg';gifFrames[i]=im;})));
+  await Promise.all([...document.images].map(im=>im.decode()));
+  await document.fonts.load('800 80px M','абв');await document.fonts.load('700 50px M','абв');
+  await document.fonts.load('italic 500 80px P','абв');await document.fonts.ready;
+};
+const ctx=document.getElementById('gif').getContext('2d');
+window.render=t=>{
+  for(const [id,a,b] of SC){
+    const el=document.getElementById(id);const on=t>=a&&t<b;el.style.display=on?'block':'none';
+    if(!on)continue;const lt=t-a;
+    const z=el.querySelector('.zoom');const p=outCubic(clamp(lt/0.45));z.style.transform=`scale(${1.07-0.07*p})`;
+    const ti=el.querySelector('.title');const q=clamp(lt/0.5);
+    ti.style.opacity=clamp(lt/0.18);ti.style.transform=`translateY(${(1-outBack(q,2.2))*46}px) scale(${0.96+0.04*outBack(q,2.2)})`;
+    el.querySelectorAll('.pl').forEach(pl=>{
+      const t0=+pl.dataset.t,t1=pl.dataset.until?+pl.dataset.until:1e9;
+      if(t<t0||t>=t1){pl.style.display='none';return}
+      pl.style.display='block';const k=clamp((t-t0)/0.28);
+      pl.style.opacity=clamp((t-t0)/0.1);
+      pl.style.transform=`translateX(-50%) scale(${0.55+0.45*outBack(k,1.6)})`;
+    });
+  }
+  // gif
+  if(t<SC[0][2]){let ms=(t*1000)%gifDur.reduce((s,d)=>s+d,0),i=0;while(ms>=gifDur[i]){ms-=gifDur[i];i++}
+    ctx.drawImage(gifFrames[i],0,0,900,675);}
+  // cross
+  for(const [id,s] of [['x1',CFG.cross[0]],['x2',CFG.cross[1]]]){const ln=document.getElementById(id);
+    const L=Math.hypot(480,720);ln.style.strokeDasharray=L;ln.style.strokeDashoffset=L*(1-outCubic(clamp((t-s)/0.3)));
+    ln.style.opacity=t>=s?1:0;}
+  // nick
+  const n=document.getElementById('nick');const k=clamp((t-CFG.nick)/0.45);
+  n.style.opacity=t>=CFG.nick?clamp((t-CFG.nick)/0.3):0;n.style.transform=`translateY(${(1-outBack(k,1.4))*90}px)`;
+};
+</script></body></html>
