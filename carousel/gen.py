@@ -42,7 +42,7 @@ for n,(tag,title,sub,apps,ph) in enumerate(S,start=2):
 <div class="panel"><span class="pill">{tag}</span><h2>{title}</h2><div class="line"></div><div class="apps">{rows(apps)}</div></div></section>''')
     else:
         out.append(f'''<section class="slide blue" id="s{n}">{num(n)}<div class="content"><span class="pill">{tag}</span><h2>{title}</h2><div class="line"></div>
-<div class="lead">{sub}</div><div class="apps n{len(apps)}">{rows(apps)}</div></div><div class="foot">♡ збережи · гортай →</div></section>''')
+<div class="lead">{sub}</div><div class="apps n{len(apps)}">{rows(apps)}</div></div><div class="foot">збережи · гортай →</div></section>''')
 out.append(f'''<section class="slide photo" id="s8" style="background-image:url(img/white.jpg)">{num(8)}
 <div class="panel"><span class="pill">а тепер ти</span><h1>Який додаток ти б додала у цей список?</h1><div class="line"></div>
 <div class="lead">Напиши в коментарях ↓ і збережи, щоб не загубити</div></div></section></body></html>''')
