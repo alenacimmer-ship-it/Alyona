@@ -32,7 +32,7 @@ css=open('style.css').read()
 head='<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>'
 out=[head]
 def rows(apps): return ''.join(f'<div class="app"><div class="tile" style="{T[k][0]}">{T[k][1]}</div><div><div class="name">{nm}</div><div class="desc">{d}</div></div></div>' for k,nm,d in apps)
-num=lambda n:f'<div class="num">{n:02d} / 08</div>'
+num=lambda n:f'<div class="nick">@alyonatsymmer</div><div class="num">{n:02d} / 08</div>'
 out.append(f'''<section class="slide photo" id="s1" style="background-image:url(img/sun.jpg)">{num(1)}
 <div class="panel"><h1 style="margin-top:0">Додатки, без яких я не створюю контент</h1><div class="line"></div>
 <div class="lead">Збережи, щоб потім не шукати →</div></div></section>''')

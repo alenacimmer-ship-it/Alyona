@@ -34,3 +34,6 @@ h2{font-weight:800;font-size:92px;line-height:1.02;margin-top:40px}
 .blue .apps.n4 .tile{width:140px;height:140px;border-radius:34px;font-size:68px}
 .blue .apps.n4 .name{font-size:48px}
 .blue .apps.n4 .desc{font-size:31px}
+.nick{position:absolute;top:60px;left:70px;font-size:26px;font-weight:700;letter-spacing:.04em;background:rgba(22,84,150,.75);padding:8px 18px;border-radius:30px;z-index:3}
+.blue .nick{background:none;left:84px;padding-left:0;color:var(--soft)}
+.blue .content{top:150px}
