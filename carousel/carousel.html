@@ -1,67 +1,64 @@
-<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"><style>:root{--red:#c8102e;--red2:#a50d25;--cream:#f6f0e6;--ink:#151313}
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"><style>:root{--navy:#121a33;--navy2:#1d2b52;--blue:#9fb8ff;--cream:#f4efe2;--muted:#b6bfd6}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#111;font-family:Montserrat,sans-serif}
-.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px}
-.slide::after{content:"";position:absolute;inset:0;opacity:.07;pointer-events:none;z-index:5;
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;color:var(--cream)}
+.slide::after{content:"";position:absolute;inset:0;opacity:.08;pointer-events:none;z-index:5;
  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-.cream{background:var(--cream);color:var(--ink)}
-.red{background:radial-gradient(900px 700px at 90% 0%,#e0243f 0,transparent 70%),linear-gradient(160deg,var(--red),var(--red2));color:var(--cream)}
-.photo{background-size:cover;background-position:center;color:var(--cream)}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,#0006 0,#0000 18%,#0000 42%,#000a 72%,#000d 100%)}
-.top,.bottom{position:absolute;left:90px;right:90px;display:flex;justify-content:space-between;font-size:23px;letter-spacing:.35em;font-weight:400;z-index:3}
+.navy{background:radial-gradient(900px 700px at 90% 0%,#3557a855 0,transparent 70%),radial-gradient(800px 800px at 0% 100%,#2a4a9a40 0,transparent 70%),linear-gradient(160deg,var(--navy2),var(--navy))}
+.photo{background-size:cover;background-position:center}
+.dim{position:absolute;inset:0;background:linear-gradient(180deg,#0b1230b0,#0b1230a0 50%,#0b1230c8);backdrop-filter:blur(2px)}
+.top,.bottom{position:absolute;left:90px;right:90px;display:flex;justify-content:space-between;font-size:23px;letter-spacing:.35em;font-weight:300;color:var(--muted);z-index:3}
 .top{top:70px}.bottom{bottom:70px}
-.cream .top,.cream .bottom{color:#151313aa}.red .top,.red .bottom{color:#f6f0e6cc}.light{color:#f6f0e6dd}
-.cover{position:absolute;left:90px;right:90px;bottom:110px;z-index:3}
-.tag{display:inline-block;background:var(--red);color:var(--cream);font-size:22px;letter-spacing:.3em;padding:12px 22px;margin-bottom:34px}
-h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:120px;line-height:.95}
-h1 i{color:#ff5a6a}
-.sub{font-size:26px;letter-spacing:.22em;font-weight:300;margin-top:34px}
+.light{color:#e6eaf5}
+.cover{position:absolute;left:70px;right:70px;z-index:3}
+.cover.center{top:50%;transform:translateY(-50%);text-align:center}
+.tag{font-size:24px;letter-spacing:.42em;color:var(--blue);margin-bottom:46px}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:118px;line-height:.97;text-shadow:0 4px 30px #0007}
+h1 i{color:var(--blue)}
+.sub{font-size:27px;letter-spacing:.24em;font-weight:300;margin-top:44px;line-height:1.6}
 .content{position:absolute;left:90px;right:90px;top:190px;z-index:2}
-.kicker{font-size:25px;letter-spacing:.42em;font-weight:500}
-.cream .kicker{color:var(--red)}.red .kicker{color:var(--ink)}
+.kicker{font-size:25px;letter-spacing:.42em;font-weight:400;color:var(--blue)}
 h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:104px;line-height:1;margin:22px 0 0}
-.cream h2 i{color:var(--red)}.red h2 i{color:var(--ink)}
-.bar{width:120px;height:6px;margin:34px 0 0}.cream .bar{background:var(--red)}.red .bar{background:var(--cream)}
+h2 i{color:var(--blue)}
+.bar{width:120px;height:4px;margin:34px 0 0;background:var(--blue)}
 .apps{margin-top:60px;display:flex;flex-direction:column;gap:44px}
 .app{display:flex;align-items:center;gap:40px}
-.tile{width:150px;height:150px;border-radius:36px;flex:none;display:flex;align-items:center;justify-content:center;
- font-family:"Cormorant Garamond",serif;font-size:76px;font-weight:600;color:#fff;box-shadow:0 16px 34px #0004,inset 0 1px 0 #ffffff40}
-.name{font-size:38px;letter-spacing:.26em;font-weight:600}
-.desc{margin-top:12px;font-size:26px;letter-spacing:.1em;font-weight:400;line-height:1.45}
-.cream .desc{color:#151313b3}.red .desc{color:#f6f0e6d0}
-.polaroid{position:absolute;right:90px;bottom:120px;width:330px;background:#fff;padding:18px 18px 64px;transform:rotate(-4deg);box-shadow:0 24px 50px #0003;z-index:1}
-.polaroid img{width:100%;display:block;aspect-ratio:4/5;object-fit:cover}
-.pill{display:inline-block;border:1.5px solid #f6f0e6aa;border-radius:40px;padding:12px 28px;font-size:22px;letter-spacing:.3em}
+.tile{width:150px;height:150px;border-radius:36px;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;
+ font-family:"Cormorant Garamond",serif;font-size:76px;font-weight:600;color:#fff;box-shadow:0 16px 34px #0006,inset 0 1px 0 #ffffff40}
+.name{font-size:38px;letter-spacing:.26em;font-weight:500}
+.desc{margin-top:12px;font-size:26px;letter-spacing:.1em;font-weight:300;line-height:1.45;color:var(--muted)}
+.photo .desc{color:#d9dfee}
+.pill{display:inline-block;border:1.5px solid #9fb8ffaa;border-radius:40px;padding:12px 28px;font-size:22px;letter-spacing:.3em;color:var(--blue)}
 </style></head><body>
-<section class="slide photo" id="s1" style="background-image:url(img/red.jpg)"><div class="shade"></div>
+<section class="slide photo" id="s1" style="background-image:url(img/red.jpg)"><div class="dim"></div>
 <div class="top light"><span>content kit</span><span>01 / 09</span></div>
-<div class="cover"><div class="tag">мій телефон · вкладка «блог»</div>
+<div class="cover center"><div class="tag">мій телефон · вкладка «блог»</div>
 <h1>Додатки,<br>без яких я<br><i>не створюю</i><br>контент</h1>
-<div class="sub light">// збережи, щоб потім не шукати</div></div></section>
-<section class="slide cream" id="s2"><div class="top"><span>01 · ідеї</span><span>02 / 09</span></div>
-<div class="content"><div class="kicker">звідки беру натхнення</div><h2>Ідеї <i>та сценарії</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:#f3f0ea;color:#1b1b1b">✻</div><div><div class="name">Claude</div><div class="desc">сценарії reels, хуки<br>та підписи моїм голосом</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2f2f2f,#0d0d0d)">G</div><div><div class="name">ChatGPT</div><div class="desc">мозковий штурм ідей,<br>контент-план на місяць</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#e60023,#a3001a)">P</div><div><div class="name">Pinterest</div><div class="desc">референси, естетика<br>та мудборди</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(180deg,#f6c945 0 28%,#fbf8ef 28%);color:#8a7a55">≡</div><div><div class="name">Notes</div><div class="desc">банк ідей, який завжди<br>під рукою</div></div></div></div></div>
+<div class="sub light">// збережи,<br>щоб потім не шукати</div></div></section>
+<section class="slide navy" id="s2" ><div class="top"><span>01 · ідеї</span><span>02 / 09</span></div>
+<div class="content"><div class="kicker">звідки беру натхнення</div><h2>Ідеї <i>та сценарії</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:url(img/claude.jpg) center/112% no-repeat"></div><div><div class="name">Claude</div><div class="desc">сценарії reels, хуки<br>та підписи моїм голосом</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2f2f2f,#0d0d0d)">G</div><div><div class="name">ChatGPT</div><div class="desc">мозковий штурм ідей,<br>контент-план на місяць</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#e60023,#a3001a)">P</div><div><div class="name">Pinterest</div><div class="desc">референси, естетика<br>та мудборди</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(180deg,#f6c945 0 28%,#fbf8ef 28%);color:#8a7a55">≡</div><div><div class="name">Notes</div><div class="desc">банк ідей, який завжди<br>під рукою</div></div></div></div></div>
 <div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
-<section class="slide red" id="s3"><div class="top"><span>02 · ai</span><span>03 / 09</span></div>
+<section class="slide navy" id="s3" ><div class="top"><span>02 · ai</span><span>03 / 09</span></div>
 <div class="content"><div class="kicker">коли треба другий погляд</div><h2>AI, <i>який думає</i><br>разом зі мною</h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:linear-gradient(145deg,#5b7cff,#3a4fd8)">D</div><div><div class="name">DeepSeek</div><div class="desc">аналіз трендів, структура<br>довгих постів</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2a2a2a,#000)">Ø</div><div><div class="name">Grok</div><div class="desc">свіжі тренди з X<br>та генерація картинок</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#ffe066,#f4a63a);color:#5b3a12">B</div><div><div class="name">Banana Pro</div><div class="desc">AI-візуали, обкладинки<br>та зміна фону на фото</div></div></div></div></div>
 <div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
-<section class="slide cream" id="s4"><div class="top"><span>03 · зйомка</span><span>04 / 09</span></div>
-<div class="content"><div class="kicker">кадр вирішує все</div><h2>Знімаю <i>красиво</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:linear-gradient(145deg,#8e3fd6,#4b1585)">F</div><div><div class="name">Final Cut Camera</div><div class="desc">ручні налаштування:<br>фокус, експозиція, баланс</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2b2620,#14110d);color:#e6c483">G</div><div><div class="name">Garmash</div><div class="desc">суфлер — говорю в камеру<br>без шпаргалок</div></div></div></div></div><div class="polaroid"><img src="img/white_s.jpg"></div>
-<div class="bottom"><span>♡ збережи</span></div></section>
-<section class="slide red" id="s5"><div class="top"><span>04 · фото</span><span>05 / 09</span></div>
+<section class="slide photo" id="s4" style="background-image:url(img/white.jpg)"><div class="dim"></div><div class="top"><span>03 · зйомка</span><span>04 / 09</span></div>
+<div class="content"><div class="kicker">кадр вирішує все</div><h2>Знімаю <i>красиво</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:linear-gradient(145deg,#8e3fd6,#4b1585)">F</div><div><div class="name">Final Cut Camera</div><div class="desc">ручні налаштування:<br>фокус, експозиція, баланс</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2b2620,#14110d);color:#e6c483">G</div><div><div class="name">Garmash</div><div class="desc">суфлер — говорю в камеру<br>без шпаргалок</div></div></div></div></div>
+<div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
+<section class="slide navy" id="s5" ><div class="top"><span>04 · фото</span><span>05 / 09</span></div>
 <div class="content"><div class="kicker">єдиний стиль профілю</div><h2>Обробка <i>фото</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:linear-gradient(145deg,#1f6fd6,#0b2f6b)">Lr</div><div><div class="name">Lightroom</div><div class="desc">мої пресети та кольорокорекція</div></div></div><div class="app"><div class="tile" style="background:#f3ecd6;color:#b8402f">T</div><div><div class="name">Tezza</div><div class="desc">естетичні фільтри для фото й відео</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#ff5a6e,#d81e48)">M</div><div><div class="name">Meitu · Peachy</div><div class="desc">делікатна ретуш обличчя та фігури</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#b8332f,#7b1916)">R</div><div><div class="name">Remini</div><div class="desc">покращую якість старих фото</div></div></div></div></div>
 <div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
-<section class="slide cream" id="s6"><div class="top"><span>05 · монтаж</span><span>06 / 09</span></div>
+<section class="slide navy" id="s6" ><div class="top"><span>05 · монтаж</span><span>06 / 09</span></div>
 <div class="content"><div class="kicker">reels за 15 хвилин</div><h2>Монтаж <i>відео</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:#0e0e10"><span style="background:linear-gradient(90deg,#d042c9,#ff8a3d);-webkit-background-clip:text;color:transparent">ⅠⅠ</span></div><div><div class="name">Edits</div><div class="desc">швидкий монтаж reels<br>і трендові переходи</div></div></div><div class="app"><div class="tile" style="background:#f7f5f2;color:#111;font-family:Montserrat;font-size:56px;font-weight:600">VN</div><div><div class="name">VN</div><div class="desc">детальний монтаж, субтитри,<br>робота з музикою</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2b2620,#14110d);color:#e6c483">G</div><div><div class="name">Garmash</div><div class="desc">фільтри та кольорокорекція<br>для відео</div></div></div></div></div>
 <div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
-<section class="slide red" id="s7"><div class="top"><span>06 · дизайн</span><span>07 / 09</span></div>
+<section class="slide navy" id="s7" ><div class="top"><span>06 · дизайн</span><span>07 / 09</span></div>
 <div class="content"><div class="kicker">каруселі, сторіз, обкладинки</div><h2>Дизайн <i>і верстка</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:linear-gradient(145deg,#1fc4d6,#7d2ae8);font-style:italic">C</div><div><div class="name">Canva</div><div class="desc">каруселі, обкладинки reels,<br>шаблони сторіз</div></div></div><div class="app"><div class="tile" style="background:#fbfbfb"><span style="display:grid;grid-template-columns:30px 30px"><i style="width:30px;height:30px;background:#f24e1e;border-radius:15px 0 0 15px"></i><i style="width:30px;height:30px;background:#ff7262;border-radius:0 15px 15px 0"></i><i style="width:30px;height:30px;background:#a259ff;border-radius:15px 0 0 15px"></i><i style="width:30px;height:30px;background:#1abcfe;border-radius:15px"></i><i style="width:30px;height:30px;background:#0acf83;border-radius:15px 0 15px 15px"></i></span></div><div><div class="name">Figma</div><div class="desc">візуал профілю та<br>складніші макети</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#f58529,#dd2a7b 50%,#8134af)">▦</div><div><div class="name">Layout</div><div class="desc">колажі з кількох фото<br>за секунди</div></div></div></div></div>
 <div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
-<section class="slide cream" id="s8"><div class="top"><span>07 · ресурси</span><span>08 / 09</span></div>
-<div class="content"><div class="kicker">коли контенту мало</div><h2>Стоки <i>та реклама</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:#1f1f24;font-family:Montserrat;font-size:62px;font-weight:500">px</div><div><div class="name">Pixabay</div><div class="desc">безкоштовні відео, фото<br>та музика</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2d88ff,#0a5bd6)">▲</div><div><div class="name">Ads Manager</div><div class="desc">запуск реклами та<br>статистика просування</div></div></div></div></div><div class="polaroid"><img src="img/red_s.jpg"></div>
-<div class="bottom"><span>♡ збережи</span></div></section>
-<section class="slide photo" id="s9" style="background-image:url(img/white.jpg)"><div class="shade"></div>
+<section class="slide photo" id="s8" style="background-image:url(img/red.jpg)"><div class="dim"></div><div class="top"><span>07 · ресурси</span><span>08 / 09</span></div>
+<div class="content"><div class="kicker">коли контенту мало</div><h2>Стоки <i>та реклама</i></h2><div class="bar"></div><div class="apps"><div class="app"><div class="tile" style="background:#1f1f24;font-family:Montserrat;font-size:62px;font-weight:500">px</div><div><div class="name">Pixabay</div><div class="desc">безкоштовні відео, фото<br>та музика</div></div></div><div class="app"><div class="tile" style="background:linear-gradient(145deg,#2d88ff,#0a5bd6)">▲</div><div><div class="name">Ads Manager</div><div class="desc">запуск реклами та<br>статистика просування</div></div></div></div></div>
+<div class="bottom"><span>♡ збережи</span><span>гортай →</span></div></section>
+<section class="slide photo" id="s9" style="background-image:url(img/white.jpg)"><div class="dim"></div>
 <div class="top light"><span>content kit</span><span>09 / 09</span></div>
-<div class="cover"><div class="tag">а тепер ти</div>
+<div class="cover center"><div class="tag">а тепер ти</div>
 <h1 style="font-size:104px">Який додаток<br><i>ти б додала</i><br>у цей список?</h1>
-<div class="sub light">напиши в коментарях ↓ і збережи, щоб не загубити</div>
+<div class="sub light">напиши в коментарях ↓<br>і збережи, щоб не загубити</div>
 <div style="margin-top:44px"><span class="pill">♡ зберегти · ↗ поділитись</span></div></div></section></body></html>
