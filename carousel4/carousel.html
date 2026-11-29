@@ -1,0 +1,110 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"><style>:root{--panel:rgba(22,84,150,.88);--b1:#1f5f9c;--b2:#143f6b;--pill:#b3def8;--pillt:#1a4b7a;--line:#58a1d3;--soft:#d7ebfa;--bg:#eef5fc;--ink:#14263f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:"Roboto Condensed",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px}
+.photo{background-size:cover;background-position:center top;color:#fff}
+.light{background:var(--bg);color:var(--ink)}
+.blue{background:radial-gradient(900px 700px at 90% 0%,#3a7fc255 0,transparent 70%),linear-gradient(165deg,var(--b1),var(--b2));color:#fff}
+.nick,.num{position:absolute;top:60px;font-size:27px;font-weight:700;padding:8px 20px;border-radius:30px;z-index:3}
+.nick{left:70px}.num{right:70px}
+.photo .nick,.photo .num{background:rgba(22,84,150,.8);color:#fff}
+.light .nick,.light .num{background:#fff;color:var(--b1)}
+.blue .nick,.blue .num{background:rgba(255,255,255,.12);color:#fff}
+.panel{position:absolute;left:64px;right:64px;bottom:64px;background:var(--panel);border-radius:34px;padding:56px 60px 62px;backdrop-filter:blur(16px)}
+.pill{display:inline-block;background:var(--pill);color:var(--pillt);font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:13px 28px;border-radius:40px}
+h1{font-weight:800;font-size:92px;line-height:1.02;margin-top:36px}
+.line{width:110px;height:4px;background:var(--line);border-radius:2px;margin-top:36px}
+.lead{font-weight:500;font-size:38px;line-height:1.3;margin-top:30px}
+.body{position:absolute;left:84px;right:84px;top:160px}
+.bignum{font-weight:800;font-size:120px;line-height:1;color:var(--pill)}
+h2{font-weight:800;font-size:70px;line-height:1.05;margin-top:6px}
+.card{position:relative;border-radius:28px;padding:50px 40px 34px;margin-top:52px}
+.lbl{position:absolute;top:-22px;left:34px;font-weight:700;font-size:24px;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:30px}
+.before{background:#fff;color:#8a96a8}
+.before .lbl{background:#e9edf3;color:#7a8698}
+.before .txt{text-decoration:line-through;text-decoration-color:#e05252;text-decoration-thickness:3px}
+.after{background:var(--b1);color:#fff;box-shadow:0 18px 40px #1f5f9c40}
+.after .lbl{background:var(--pill);color:var(--pillt)}
+.txt{font-weight:700;font-size:44px;line-height:1.2}
+.arrow{text-align:center;font-size:44px;color:var(--line);margin:14px 0 -30px;font-weight:700}
+.why{font-family:Roboto;font-size:32px;line-height:1.45;margin-top:42px}
+.why b{font-family:"Roboto Condensed";font-weight:700;color:var(--b1)}
+.tip{display:flex;align-items:center;gap:22px;background:var(--pill);color:var(--pillt);border-radius:60px;padding:22px 34px;margin-top:34px;font-weight:700;font-size:32px}
+.tl{background:var(--b1);color:#fff;border-radius:30px;padding:8px 18px;font-size:22px;letter-spacing:.12em;text-transform:uppercase}
+.w{color:#fff;margin-top:34px;font-size:76px}
+.check{list-style:none;margin-top:50px;display:flex;flex-direction:column;gap:26px}
+.check li{display:flex;align-items:center;gap:26px;font-size:40px;font-weight:500}
+.box{flex:none;width:44px;height:44px;border:3px solid var(--pill);border-radius:12px}
+.cta{margin-top:56px;background:rgba(255,255,255,.12);border-radius:28px;padding:30px 36px;font-size:31px;line-height:1.4;color:var(--soft);font-weight:500}
+.light .body{top:200px}.card{margin-top:62px;padding:56px 44px 40px}.txt{font-size:48px}
+.why{margin-top:54px;font-size:34px}.tip{margin-top:44px;font-size:34px;padding:26px 36px}
+.blue .body{top:180px}.check{gap:34px}.check li{font-size:44px}
+.withimg{display:flex;align-items:center;gap:30px}.withimg .txt{flex:1}
+.thumb{width:150px;height:150px;border-radius:24px;object-fit:cover;border:4px solid #fff}
+h1.fin{font-size:76px}
+.plain .txt{text-decoration:none;color:var(--ink)}
+.before.plain{color:var(--ink)}
+.why{font-size:36px;margin-top:60px}
+.nolist li{align-items:flex-start;font-size:42px;line-height:1.2}
+.x{flex:none;width:46px;height:46px;border-radius:50%;background:#e05252;color:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;margin-top:2px}
+.info{background:#fff;margin-top:66px}.info .lbl{background:var(--pill);color:var(--pillt)}
+.txt2{font-family:Roboto;font-size:34px;line-height:1.45;color:var(--ink)}
+#s1 h1{font-size:78px;margin-top:30px}#s1 .panel{padding:46px 56px 52px}#s1 .line{margin-top:28px}#s1 .lead{margin-top:24px}
+.light .body{top:230px}.bignum{font-size:140px}h2{font-size:76px}
+.card{margin-top:80px;padding:64px 48px 48px}.txt{font-size:52px}.arrow{margin:22px 0 -40px;font-size:52px}
+.why{font-size:38px;margin-top:70px}
+.blue .body{top:200px}.nolist{gap:54px;margin-top:70px}.nolist li{font-size:48px}.cta{margin-top:80px;font-size:34px}
+.info{margin-top:76px}.txt2{font-size:38px}
+.info{margin-top:62px}.txt2{font-size:35px}#s9 .body{top:200px}
+#s7 .body{top:200px}#s7 .card{margin-top:64px}#s7 .why{margin-top:50px}
+</style></head><body>
+<section class="slide photo" id="s1" style="background-image:url(img/pine.jpg)"><div class="nick">@alyonatsymmer</div><div class="num">01 / 10</div>
+<div class="panel"><span class="pill">таргет · аудиторія</span><h1>Коли звужувати аудиторію, а коли ні</h1><div class="line"></div>
+<div class="lead">6 випадків, коли вік, стать і гео справді варто обмежити</div></div></section>
+<section class="slide light" id="s2"><div class="nick">@alyonatsymmer</div><div class="num">02 / 10</div><div class="body">
+<div class="bignum">01</div><h2>Продукт тільки для когось</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">Барбершоп, товари для вагітних, дитячий садок</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Стать або вік</div></div>
+<p class="why"><b>Чому:</b> Показувати рекламу тим, кому продукт фізично не потрібен, — це витрачати бюджет даремно.</p></div></section>
+<section class="slide light" id="s3"><div class="nick">@alyonatsymmer</div><div class="num">03 / 10</div><div class="body">
+<div class="bignum">02</div><h2>Обмеження за законом</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">Алкоголь, вейпи, послуги 18+</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Мінімальний вік</div></div>
+<p class="why"><b>Чому:</b> Тут це не вибір, а вимога закону і правил Meta.</p></div></section>
+<section class="slide light" id="s4"><div class="nick">@alyonatsymmer</div><div class="num">04 / 10</div><div class="body">
+<div class="bignum">03</div><h2>Локальний бізнес</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">Салон, кав'ярня, стоматологія</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Гео: радіус 3–10 км від точки</div></div>
+<p class="why"><b>Чому:</b> Людина з іншого кінця міста навряд чи приїде. Звужуй місце, а не вік.</p></div></section>
+<section class="slide light" id="s5"><div class="nick">@alyonatsymmer</div><div class="num">05 / 10</div><div class="body">
+<div class="bignum">04</div><h2>Статистика вже показала</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">80–90% заявок дають жінки 30–45</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Окрема кампанія на цей сегмент</div></div>
+<p class="why"><b>Чому:</b> Рішення на основі цифр, а не «мені здається». Спочатку дай рекламі 1–2 тижні.</p></div></section>
+<section class="slide light" id="s6"><div class="nick">@alyonatsymmer</div><div class="num">06 / 10</div><div class="body">
+<div class="bignum">05</div><h2>Тепла аудиторія</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">Писали в Direct, дивились відео, заходили на сайт</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Ретаргетинг на тих, хто вже знає тебе</div></div>
+<p class="why"><b>Чому:</b> Така аудиторія маленька за визначенням, і це нормально: вона вже «тепла».</p></div></section>
+<section class="slide light" id="s7"><div class="nick">@alyonatsymmer</div><div class="num">07 / 10</div><div class="body">
+<div class="bignum">06</div><h2>Креатив під кожен сегмент</h2>
+<div class="card before plain"><span class="lbl">приклад</span><div class="txt">Мамам — «час для себе», студенткам — «знижка на перший візит»</div></div>
+<div class="arrow">↓</div>
+<div class="card after"><span class="lbl">звужуємо</span><div class="txt">Кожну рекламу — своїй аудиторії</div></div>
+<p class="why"><b>Чому:</b> Повідомлення влучає точніше, коли креатив і аудиторія збігаються.</p></div></section>
+<section class="slide blue" id="s8"><div class="nick">@alyonatsymmer</div><div class="num">08 / 10</div><div class="body">
+<span class="pill">а тепер навпаки</span><h2 class="w">Коли НЕ варто звужувати</h2><ul class="check nolist"><li><span class="x">✕</span>«Мені здається, моя клієнтка — жінка 25–27»</li><li><span class="x">✕</span>Купа інтересів одночасно: манікюр + кава + мода</li><li><span class="x">✕</span>Звужувати до першого тесту, без жодних даних</li><li><span class="x">✕</span>Ділити маленький бюджет на крихітні аудиторії</li></ul>
+<div class="cta">Спочатку тест ширше — потім звужуй за цифрами</div></div></section>
+<section class="slide light" id="s9"><div class="nick">@alyonatsymmer</div><div class="num">09 / 10</div><div class="body">
+<span class="pill">важливо знати</span><h2 style="margin-top:30px">Технічні нюанси Meta</h2>
+<div class="card info"><span class="lbl">advantage+ аудиторія</span><div class="txt2">Жорстко обмежує тільки гео, мінімальний вік, мови й виключення. Максимальний вік, стать та інтереси — лише підказки для алгоритму.</div></div>
+<div class="card info"><span class="lbl">спеціальні категорії</span><div class="txt2">Реклама про роботу, житло, кредити та соціальні теми — націлювання за віком і статтю заборонене.</div></div>
+<div class="tip"><span class="tl">порада</span>Meta оновлює налаштування — перевіряй в Ads Manager.</div></div></section>
+<section class="slide photo" id="s10" style="background-image:url(img/sun.jpg)"><div class="nick">@alyonatsymmer</div><div class="num">10 / 10</div>
+<div class="panel"><span class="pill">потрібна допомога?</span><h1 class="fin">Не знаєш, кому показувати рекламу?</h1><div class="line"></div>
+<div class="lead">Пиши в Direct — розберемо твою аудиторію разом</div></div></section></body></html>
