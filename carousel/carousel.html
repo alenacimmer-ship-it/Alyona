@@ -2,55 +2,55 @@
 <html lang="uk"><head><meta charset="utf-8"><title>5 фактів про мене</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--electric:#1F4BFF;--electric2:#3D7BFF;--navy:#0A1650;--navy2:#16288A;--sky:#8FC1FF;--ice:#E6EEFF}
+:root{--electric:#1E3FD0;--electric2:#3557EC;--navy:#0B1838;--navy2:#1A2F6B;--sky:#A9C1FF;--ice:#E9EDF5;--gold:#CFAE6A}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:#222;font-family:'Manrope',sans-serif}
 .slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:80px 88px 72px;display:flex;flex-direction:column;margin:0 auto 40px}
 .slide>*{position:relative;z-index:2}
-.blue{background:radial-gradient(circle at 85% 10%,var(--electric2) 0,transparent 45%),linear-gradient(160deg,var(--electric) 0%,#1235D6 100%);color:#fff}
+.blue{background:radial-gradient(circle at 85% 10%,var(--electric2) 0,transparent 45%),linear-gradient(160deg,var(--electric) 0%,#132C9E 100%);color:#fff}
 .ice{background:var(--ice);color:var(--navy)}
 .navy{background:radial-gradient(circle at 10% 90%,var(--navy2) 0,transparent 50%),var(--navy);color:#fff}
 .circle,.ring{position:absolute!important;border-radius:50%;z-index:1!important}
 .ring{border:4px solid}
 .c1{width:560px;height:560px;right:-220px;bottom:-240px}
 .r1{width:320px;height:320px;left:-140px;top:640px}
-.ice .c1{background:#C9DAFF} .ice .r1{border-color:#BCD0FF}
-.navy .c1{background:rgba(31,75,255,.55)} .navy .r1{border-color:rgba(143,193,255,.35)}
-.blue .c1{background:rgba(143,193,255,.3)} .blue .r1{border-color:rgba(255,255,255,.3)}
+.ice .c1{background:#D3DCEE} .ice .r1{border-color:var(--gold);opacity:.5}
+.navy .c1{background:rgba(30,63,208,.5)} .navy .r1{border-color:var(--gold);opacity:.45}
+.blue .c1{background:rgba(11,24,56,.25)} .blue .r1{border-color:var(--gold);opacity:.6}
 .top{display:flex;justify-content:space-between;align-items:center;font-family:'Unbounded';font-weight:500;font-size:28px;letter-spacing:.04em}
 .dots{display:flex;gap:10px} .dots i{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.25} .dots i.on{opacity:1;width:44px;border-radius:8px}
-.ice .dots{color:var(--electric)} .navy .dots{color:var(--sky)}
+.ice .dots{color:var(--electric)} .navy .dots{color:var(--gold)}
 .photo{margin-top:44px;height:640px;border-radius:44px;background-size:cover;box-shadow:0 30px 60px rgba(10,22,80,.3)}
 .badge{position:absolute;left:-14px;bottom:-34px;font-family:'Unbounded';font-weight:900;font-size:76px;line-height:1;padding:22px 34px;border-radius:32px;background:var(--electric);color:#fff;box-shadow:0 14px 30px rgba(10,22,80,.35)}
-.navy .badge{background:var(--sky);color:var(--navy)}
-.blue .badge{background:#fff;color:var(--electric)}
+.navy .badge{background:var(--gold);color:var(--navy)}
+.blue .badge{background:var(--navy);color:var(--gold)}
 h2{font-family:'Unbounded';font-weight:700;font-size:60px;line-height:1.1;margin-top:68px}
 p{font-size:36px;line-height:1.4;font-weight:500;margin-top:24px}
-p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--sky)}
+p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--gold)}
 .blue p b{background:rgba(255,255,255,.18);padding:0 10px;border-radius:10px}
 .bottom{margin-top:auto;display:flex;justify-content:flex-end;align-items:center;font-family:'Unbounded';font-weight:500;font-size:30px}
 .arrow{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .arrow svg{width:38px;height:38px} .arrow path{stroke:var(--electric)}
 .ice .arrow{background:var(--electric)} .ice .arrow path{stroke:#fff}
 /* cover */
-#s0{padding:0;color:#fff;background:url(img/cover.jpg) center 18%/cover}
-#s0 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,75,255,0) 30%,rgba(31,75,255,.85) 58%,#1235D6 78%)}
+#s0{padding:0;color:#fff;background:#C9CDD4 url(img/cover.jpg) center top/cover}
+#s0 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,24,56,0) 38%,rgba(11,24,56,.8) 60%,#0B1838 80%)}
 #s0 .inner{position:absolute;inset:0;padding:80px 88px 72px;display:flex;flex-direction:column;z-index:2}
 #s0 .top{text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .cover-title{margin-top:auto;font-family:'Unbounded';font-weight:900;font-size:118px;line-height:1}
-.cover-title span{font-size:200px;color:var(--sky)}
+.cover-title span{font-size:200px;color:var(--gold)}
 .tags{display:flex;gap:18px;margin-top:40px;align-items:center}
-.pill{display:flex;align-items:center;gap:16px;font-family:'Unbounded';font-weight:500;font-size:30px;padding:14px 32px 14px 14px;border-radius:999px;background:#fff;color:var(--electric)}
+.pill{display:flex;align-items:center;gap:16px;font-family:'Unbounded';font-weight:500;font-size:30px;padding:14px 32px 14px 14px;border-radius:999px;background:var(--electric);color:#fff}
 .pill img{width:62px;height:62px;border-radius:50%;object-fit:cover}
-.pill.o{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.75);padding:22px 32px}
+.pill.o{background:transparent;color:var(--gold);border:3px solid var(--gold);padding:22px 32px}
 #s0 .bottom{margin-top:44px;justify-content:space-between}
 /* final */
-#s6 .avatar{width:300px;height:300px;border-radius:50%;background:url(img/selfie.jpg) center 30%/cover;border:10px solid rgba(255,255,255,.9);margin-top:56px;box-shadow:0 24px 50px rgba(10,22,80,.4)}
+#s6 .avatar{width:300px;height:300px;border-radius:50%;background:url(img/office2.jpg) 52% 22%/220%;border:10px solid var(--gold);margin-top:56px;box-shadow:0 24px 50px rgba(10,22,80,.4)}
 #s6 h2{font-size:84px;margin-top:48px}
 #s6 p{font-size:38px}
-.cta{background:#fff;color:var(--electric);border-radius:40px;padding:40px 48px;margin-top:auto}
+.cta{background:var(--navy);color:#fff;border:3px solid var(--gold);border-radius:40px;padding:40px 48px;margin-top:auto}
 .cta .big{font-family:'Unbounded';font-weight:700;font-size:46px;line-height:1.15}
-.cta .small{font-size:32px;font-weight:600;margin-top:14px;color:var(--navy)}
+.cta .small{font-size:32px;font-weight:600;margin-top:14px;color:var(--gold)}
 </style></head><body>
 
 <section class="slide" id="s0">
@@ -75,7 +75,7 @@ p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--sky)}
 <section class="slide navy" id="s2">
   <div class="circle c1"></div><div class="ring r1"></div>
   <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
-  <div class="photo" style="background-image:url(img/course.jpg);background-position:50% 45%"><div class="badge">02</div></div>
+  <div class="photo" style="background-image:url(img/course.jpg);background-position:50% 40%"><div class="badge">02</div></div>
   <h2>Мрія, яка чекала<br>2 роки</h2>
   <p>Після 35 розумієш: <b>не хочу працювати «на дядю»</b>. Два роки мріяла — і нарешті пішла на курси таргетолога!</p>
   <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
@@ -109,7 +109,7 @@ p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--sky)}
 </section>
 
 <section class="slide blue" id="s6">
-  <div class="circle" style="width:720px;height:720px;right:-300px;top:-300px;background:rgba(143,193,255,.3)"></div>
+  <div class="circle" style="width:720px;height:720px;right:-300px;top:-300px;background:rgba(11,24,56,.25)"></div>
   <div class="top"><span>І НАОСТАНОК</span><span>💙</span></div>
   <div class="avatar"></div>
   <h2>Чесне зізнання</h2>
