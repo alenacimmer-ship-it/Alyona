@@ -51,6 +51,10 @@ p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--gold)
 .cta{background:var(--navy);color:#fff;border:3px solid var(--gold);border-radius:40px;padding:40px 48px;margin-top:auto}
 .cta .big{font-family:'Unbounded';font-weight:700;font-size:46px;line-height:1.15}
 .cta .small{font-size:32px;font-weight:600;margin-top:14px;color:var(--gold)}
+.ba{display:flex;gap:14px;box-shadow:none!important}
+.half{flex:1;border-radius:36px;background-size:cover;position:relative;box-shadow:0 30px 60px rgba(10,22,80,.3)}
+.lbl{position:absolute;top:22px;left:22px;font-family:'Unbounded';font-weight:700;font-size:28px;padding:12px 22px;border-radius:999px;background:rgba(11,24,56,.8);color:#fff}
+.lbl.after{background:var(--gold);color:var(--navy)}
 </style></head><body>
 
 <section class="slide" id="s0">
@@ -84,7 +88,7 @@ p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--gold)
 <section class="slide blue" id="s3">
   <div class="circle c1"></div><div class="ring r1"></div>
   <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
-  <div class="photo" style="background-image:url(img/fit.jpg);background-position:40% 38%"><div class="badge">03</div></div>
+  <div class="photo ba"><div class="half" style="background-image:url(img/before.jpg);background-position:62% 45%"><span class="lbl">ДО · 73 кг</span></div><div class="half" style="background-image:url(img/fit.jpg);background-position:45% 45%"><span class="lbl after">ПІСЛЯ · 53 кг</span></div><div class="badge">03</div></div>
   <h2>Мінус 20 кг удома</h2>
   <p>У свої 36 я схудла <b>з 73 до 53 кг</b> — лише на домашніх тренуваннях. Без залу, тільки я і бажання.</p>
   <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
