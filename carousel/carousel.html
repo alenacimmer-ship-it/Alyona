@@ -1,143 +1,120 @@
 <!doctype html>
-<html lang="uk">
-<head>
-<meta charset="utf-8">
-<title>5 фактів про мене</title>
+<html lang="uk"><head><meta charset="utf-8"><title>5 фактів про мене</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --electric:#1F4BFF; --electric2:#3D7BFF; --navy:#0A1650; --navy2:#16288A;
-    --sky:#8FC1FF; --ice:#E6EEFF; --white:#fff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:#222;font-family:'Manrope',sans-serif}
-  .slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:96px 88px;display:flex;flex-direction:column;margin:0 auto 40px}
-  .blue{background:radial-gradient(circle at 85% 10%,var(--electric2) 0,transparent 45%),linear-gradient(160deg,var(--electric) 0%,#1235D6 100%);color:var(--white)}
-  .ice{background:var(--ice);color:var(--navy)}
-  .navy{background:radial-gradient(circle at 10% 90%,var(--navy2) 0,transparent 50%),var(--navy);color:var(--white)}
-  .top{display:flex;justify-content:space-between;align-items:center;font-family:'Unbounded';font-weight:500;font-size:28px;letter-spacing:.04em;position:relative;z-index:2}
-  .dots{display:flex;gap:10px}
-  .dots i{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.25}
-  .dots i.on{opacity:1;width:44px;border-radius:8px}
-  .num{font-family:'Unbounded';font-weight:900;font-size:340px;line-height:.9;margin-top:70px;position:relative;z-index:2;
-       color:currentColor}
-  .ice .num{color:var(--electric)}
-  .navy .num{color:var(--sky)}
-  h2{font-family:'Unbounded';font-weight:700;font-size:78px;line-height:1.08;margin-top:40px;position:relative;z-index:2}
-  p{font-size:42px;line-height:1.42;font-weight:500;margin-top:40px;max-width:880px;position:relative;z-index:2}
-  p b{font-weight:800}
-  .ice p b{color:var(--electric)}
-  .navy p b,.blue p b{color:var(--sky)}
-  .blue p b{color:#fff;background:rgba(255,255,255,.18);padding:0 10px;border-radius:10px}
-  .bottom{margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2;font-family:'Unbounded';font-weight:500;font-size:30px}
-  .swipe{display:flex;align-items:center;gap:18px}
-  .arrow{width:88px;height:88px;border-radius:50%;background:currentColor;display:grid;place-items:center}
-  .arrow svg{width:40px;height:40px}
-  .blue .arrow svg path,.navy .arrow svg path{stroke:var(--electric)}
-  .ice .arrow svg path{stroke:#fff}
-  .ice .arrow{background:var(--electric);color:var(--electric)}
-  .emoji{font-size:150px;position:absolute;right:88px;top:250px;z-index:2;filter:drop-shadow(0 20px 30px rgba(0,0,0,.25))}
-  .circle{position:absolute;border-radius:50%;z-index:1}
-  .ring{position:absolute;border-radius:50%;z-index:1;border:4px solid}
-  /* cover */
-  .pill{display:inline-block;font-family:'Unbounded';font-weight:500;font-size:32px;padding:20px 36px;border-radius:999px;border:3px solid rgba(255,255,255,.7)}
-  .pill.solid{background:#fff;color:var(--electric);border-color:#fff}
-  .cover-title{font-family:'Unbounded';font-weight:900;font-size:150px;line-height:1;margin-top:70px;position:relative;z-index:2}
-  .cover-title span{display:block;font-size:430px;line-height:.85;color:#fff}
-  .zodiac{margin-top:60px;display:flex;gap:20px;position:relative;z-index:2}
-  .cta{background:#fff;color:var(--electric);border-radius:40px;padding:44px 48px;margin-top:auto;position:relative;z-index:2}
-  .cta .big{font-family:'Unbounded';font-weight:700;font-size:46px;line-height:1.15}
-  .cta .small{font-size:34px;font-weight:600;margin-top:16px;color:var(--navy)}
-</style>
-</head>
-<body>
+:root{--electric:#1F4BFF;--electric2:#3D7BFF;--navy:#0A1650;--navy2:#16288A;--sky:#8FC1FF;--ice:#E6EEFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;font-family:'Manrope',sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;padding:80px 88px 72px;display:flex;flex-direction:column;margin:0 auto 40px}
+.slide>*{position:relative;z-index:2}
+.blue{background:radial-gradient(circle at 85% 10%,var(--electric2) 0,transparent 45%),linear-gradient(160deg,var(--electric) 0%,#1235D6 100%);color:#fff}
+.ice{background:var(--ice);color:var(--navy)}
+.navy{background:radial-gradient(circle at 10% 90%,var(--navy2) 0,transparent 50%),var(--navy);color:#fff}
+.circle,.ring{position:absolute!important;border-radius:50%;z-index:1!important}
+.ring{border:4px solid}
+.c1{width:560px;height:560px;right:-220px;bottom:-240px}
+.r1{width:320px;height:320px;left:-140px;top:640px}
+.ice .c1{background:#C9DAFF} .ice .r1{border-color:#BCD0FF}
+.navy .c1{background:rgba(31,75,255,.55)} .navy .r1{border-color:rgba(143,193,255,.35)}
+.blue .c1{background:rgba(143,193,255,.3)} .blue .r1{border-color:rgba(255,255,255,.3)}
+.top{display:flex;justify-content:space-between;align-items:center;font-family:'Unbounded';font-weight:500;font-size:28px;letter-spacing:.04em}
+.dots{display:flex;gap:10px} .dots i{width:14px;height:14px;border-radius:50%;background:currentColor;opacity:.25} .dots i.on{opacity:1;width:44px;border-radius:8px}
+.ice .dots{color:var(--electric)} .navy .dots{color:var(--sky)}
+.photo{margin-top:44px;height:640px;border-radius:44px;background-size:cover;box-shadow:0 30px 60px rgba(10,22,80,.3)}
+.badge{position:absolute;left:-14px;bottom:-34px;font-family:'Unbounded';font-weight:900;font-size:76px;line-height:1;padding:22px 34px;border-radius:32px;background:var(--electric);color:#fff;box-shadow:0 14px 30px rgba(10,22,80,.35)}
+.navy .badge{background:var(--sky);color:var(--navy)}
+.blue .badge{background:#fff;color:var(--electric)}
+h2{font-family:'Unbounded';font-weight:700;font-size:60px;line-height:1.1;margin-top:68px}
+p{font-size:36px;line-height:1.4;font-weight:500;margin-top:24px}
+p b{font-weight:800} .ice p b{color:var(--electric)} .navy p b{color:var(--sky)}
+.blue p b{background:rgba(255,255,255,.18);padding:0 10px;border-radius:10px}
+.bottom{margin-top:auto;display:flex;justify-content:flex-end;align-items:center;font-family:'Unbounded';font-weight:500;font-size:30px}
+.arrow{width:84px;height:84px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.arrow svg{width:38px;height:38px} .arrow path{stroke:var(--electric)}
+.ice .arrow{background:var(--electric)} .ice .arrow path{stroke:#fff}
+/* cover */
+#s0{padding:0;color:#fff;background:url(img/cover.jpg) center 18%/cover}
+#s0 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(31,75,255,0) 30%,rgba(31,75,255,.85) 58%,#1235D6 78%)}
+#s0 .inner{position:absolute;inset:0;padding:80px 88px 72px;display:flex;flex-direction:column;z-index:2}
+#s0 .top{text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.cover-title{margin-top:auto;font-family:'Unbounded';font-weight:900;font-size:118px;line-height:1}
+.cover-title span{font-size:200px;color:var(--sky)}
+.tags{display:flex;gap:18px;margin-top:40px;align-items:center}
+.pill{display:flex;align-items:center;gap:16px;font-family:'Unbounded';font-weight:500;font-size:30px;padding:14px 32px 14px 14px;border-radius:999px;background:#fff;color:var(--electric)}
+.pill img{width:62px;height:62px;border-radius:50%;object-fit:cover}
+.pill.o{background:transparent;color:#fff;border:3px solid rgba(255,255,255,.75);padding:22px 32px}
+#s0 .bottom{margin-top:44px;justify-content:space-between}
+/* final */
+#s6 .avatar{width:300px;height:300px;border-radius:50%;background:url(img/selfie.jpg) center 30%/cover;border:10px solid rgba(255,255,255,.9);margin-top:56px;box-shadow:0 24px 50px rgba(10,22,80,.4)}
+#s6 h2{font-size:84px;margin-top:48px}
+#s6 p{font-size:38px}
+.cta{background:#fff;color:var(--electric);border-radius:40px;padding:40px 48px;margin-top:auto}
+.cta .big{font-family:'Unbounded';font-weight:700;font-size:46px;line-height:1.15}
+.cta .small{font-size:32px;font-weight:600;margin-top:14px;color:var(--navy)}
+</style></head><body>
 
-<!-- COVER -->
-<section class="slide blue" id="s0">
-  <div class="circle" style="width:700px;height:700px;right:-260px;bottom:-200px;background:rgba(143,193,255,.35)"></div>
-  <div class="ring" style="width:420px;height:420px;right:-60px;top:-120px;border-color:rgba(255,255,255,.35)"></div>
-  <div class="top"><span>ДАВАЙ ЗНАЙОМИТИСЬ</span><span>💙</span></div>
-  <div class="cover-title"><span>5</span>фактів<br>про мене</div>
-  <div class="zodiac">
-    <span class="pill solid">✨ Діва</span>
-    <span class="pill">🐍 рік Змії</span>
+<section class="slide" id="s0">
+  <div class="shade"></div>
+  <div class="inner">
+    <div class="top"><span>ДАВАЙ ЗНАЙОМИТИСЬ</span><span>💙</span></div>
+    <div class="cover-title"><span>5</span><br>фактів<br>про мене</div>
+    <div class="tags"><span class="pill"><img src="img/virgo.jpg">Діва</span><span class="pill o">🐍 рік Змії</span></div>
+    <div class="bottom"><span>Гортай</span><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
   </div>
-  <div class="bottom"><span>Гортай</span><div class="swipe"><div class="arrow" style="color:#fff"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div>
 </section>
 
-<!-- 1 -->
 <section class="slide ice" id="s1">
-  <div class="circle" style="width:560px;height:560px;right:-200px;top:-180px;background:#C9DAFF"></div>
-  <div class="ring" style="width:300px;height:300px;left:-120px;bottom:120px;border-color:#BCD0FF"></div>
-  <div class="top"><span>ФАКТ</span><div class="dots" style="color:var(--electric)"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
-  <div class="emoji">🏭</div>
-  <div class="num">01</div>
+  <div class="circle c1"></div><div class="ring r1"></div>
+  <div class="top"><span>ФАКТ</span><div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="photo" style="background-image:url(img/office.jpg);background-position:50% 30%"><div class="badge">01</div></div>
   <h2>8 років<br>на одному місці</h2>
   <p>Майже 8 років я працюю на лакофарбовому заводі — це <b>моя найдовша робота</b>. А перший запис у трудовій книжці — «начальник загального відділу».</p>
-  <div class="bottom"><span></span><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </section>
 
-<!-- 2 -->
 <section class="slide navy" id="s2">
-  <div class="circle" style="width:640px;height:640px;right:-260px;bottom:-240px;background:rgba(31,75,255,.55)"></div>
-  <div class="ring" style="width:260px;height:260px;right:120px;top:-90px;border-color:rgba(143,193,255,.4)"></div>
-  <div class="top"><span>ФАКТ</span><div class="dots" style="color:var(--sky)"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
-  <div class="emoji">🎯</div>
-  <div class="num">02</div>
-  <h2>Мрія, яка<br>чекала 2 роки</h2>
+  <div class="circle c1"></div><div class="ring r1"></div>
+  <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i></div></div>
+  <div class="photo" style="background-image:url(img/course.jpg);background-position:50% 45%"><div class="badge">02</div></div>
+  <h2>Мрія, яка чекала<br>2 роки</h2>
   <p>Після 35 розумієш: <b>не хочу працювати «на дядю»</b>. Два роки мріяла — і нарешті пішла на курси таргетолога!</p>
-  <div class="bottom"><span></span><div class="arrow" style="color:#fff"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </section>
 
-<!-- 3 -->
 <section class="slide blue" id="s3">
-  <div class="circle" style="width:600px;height:600px;left:-260px;bottom:-220px;background:rgba(143,193,255,.3)"></div>
-  <div class="ring" style="width:380px;height:380px;right:-140px;top:380px;border-color:rgba(255,255,255,.3)"></div>
-  <div class="top"><span>ФАКТ</span><div class="dots" style="color:#fff"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
-  <div class="emoji">💪</div>
-  <div class="num">03</div>
-  <h2>Мінус 20 кг<br>удома</h2>
+  <div class="circle c1"></div><div class="ring r1"></div>
+  <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i></div></div>
+  <div class="photo" style="background-image:url(img/fit.jpg);background-position:40% 38%"><div class="badge">03</div></div>
+  <h2>Мінус 20 кг удома</h2>
   <p>У свої 36 я схудла <b>з 73 до 53 кг</b> — лише на домашніх тренуваннях. Без залу, тільки я і бажання.</p>
-  <div class="bottom"><span></span><div class="arrow" style="color:#fff"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </section>
 
-<!-- 4 -->
 <section class="slide ice" id="s4">
-  <div class="circle" style="width:520px;height:520px;left:-200px;top:-200px;background:#C9DAFF"></div>
-  <div class="ring" style="width:340px;height:340px;right:-120px;bottom:180px;border-color:#BCD0FF"></div>
-  <div class="top"><span>ФАКТ</span><div class="dots" style="color:var(--electric)"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
-  <div class="emoji">🏙️</div>
-  <div class="num">04</div>
-  <h2>Я — квартирна<br>дівчина</h2>
+  <div class="circle c1"></div><div class="ring r1"></div>
+  <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i></div></div>
+  <div class="photo" style="background-image:url(img/garden.jpg);background-position:60% 55%"><div class="badge">04</div></div>
+  <h2>Я — квартирна дівчина</h2>
   <p>У дитинстві був великий город і сад: поки не прополеш грядку чи не нарвеш трави — гуляти не підеш. Тож тепер <b>ніяких городів і навіть домашніх квітів</b>.</p>
-  <div class="bottom"><span></span><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </section>
 
-<!-- 5 -->
 <section class="slide navy" id="s5">
-  <div class="circle" style="width:620px;height:620px;left:-240px;bottom:-260px;background:rgba(31,75,255,.55)"></div>
-  <div class="ring" style="width:300px;height:300px;right:-80px;top:120px;border-color:rgba(143,193,255,.35)"></div>
-  <div class="top"><span>ФАКТ</span><div class="dots" style="color:var(--sky)"><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
-  <div class="emoji">👨‍👩‍👧‍👦</div>
-  <div class="num">05</div>
-  <h2>Найстарша<br>з п'ятьох</h2>
+  <div class="circle c1"></div><div class="ring r1"></div>
+  <div class="top"><span>ФАКТ</span><div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i></div></div>
+  <div class="photo" style="background-image:url(img/family.jpg);background-position:50% 40%"><div class="badge">05</div></div>
+  <h2>Найстарша з п'ятьох</h2>
   <p>У мене 2 брати і 2 сестри. У дитинстві ми одне одного терпіти не могли, а тепер — <b>сумуємо одне за одним</b>.</p>
-  <div class="bottom"><span></span><div class="arrow" style="color:#fff"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
+  <div class="bottom"><div class="arrow"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>
 </section>
 
-<!-- FINAL -->
 <section class="slide blue" id="s6">
   <div class="circle" style="width:720px;height:720px;right:-300px;top:-300px;background:rgba(143,193,255,.3)"></div>
-  <div class="ring" style="width:360px;height:360px;left:-150px;top:520px;border-color:rgba(255,255,255,.3)"></div>
   <div class="top"><span>І НАОСТАНОК</span><span>💙</span></div>
-  <h2 style="font-size:96px;margin-top:90px">Чесне<br>зізнання</h2>
+  <div class="avatar"></div>
+  <h2>Чесне зізнання</h2>
   <p>Я довго думаю, як сказати. Можу написати — і видалити. Боюсь, що недостатньо хороша для блогу, і не люблю свій голос.</p>
   <p><b>Але цей пост — мій перший крок.</b></p>
-  <div class="cta">
-    <div class="big">А який факт про тебе? 👇</div>
-    <div class="small">Пиши в коментарях — мені буде дуже приємно!</div>
-  </div>
+  <div class="cta"><div class="big">А який факт про тебе? 👇</div><div class="small">Пиши в коментарях — мені буде дуже приємно!</div></div>
 </section>
-
-</body>
-</html>
+</body></html>
