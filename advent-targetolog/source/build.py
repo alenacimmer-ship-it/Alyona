@@ -97,11 +97,10 @@ slides.append(cover.replace('class="tile" style="left:92px;top:685px" data-d', '
                    .replace('class="tile" style="left:842px;top:512px"', 'class="tile d" style="left:842px;top:512px"'))
 
 slides.append(door_slide(1, '''
-<div style="margin-top:0;color:#fff"><div class="cond" style="font:700 44px/1.1 'Roboto Condensed';color:#a9c8f0">Клієнт:</div>
-<div style="font:400 44px/1.25 'Roboto';margin-top:12px">Все ок, тільки зробіть, щоб реклама окупилась вже завтра</div>
-<div style="font:italic 400 30px 'Roboto';color:#a9c8f0;margin-top:10px">10:14</div></div>
-<div style="width:110px;height:4px;background:#a9c8f0;margin:38px 0 34px"></div>
-<h2 style="font-size:96px">У подарунок</h2>
+<div class="bub" style="margin-top:0"><div class="who">Клієнт:</div>
+<div class="txt">Все ок, тільки зробіть, щоб реклама окупилась вже завтра</div><div class="t">10:14</div></div>
+<div style="height:64px"></div>
+<h2 style="font-size:90px">У подарунок</h2>
 <div class="sub" style="margin-top:26px;font-size:46px;line-height:1.25"><span class="a cond" style="font-weight:700;font-size:54px">бюджет $3 на день,</span><br>500 заявок<br>до кінця тижня<br>та звіт «на вчора»</div>'''))
 
 slides.append(door_slide(2, '''
