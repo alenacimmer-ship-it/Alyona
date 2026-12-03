@@ -58,13 +58,15 @@ h2 .a,.a{color:#a9c8f0}
 SNOW_DARK = SNOW.replace("%23c9dbf5", "%236f8fc4")
 CSS = CSS.replace("SNOW_DARK", SNOW_DARK)
 
-def door_slide(day, inner):
+BG={k: 'data:image/jpeg;base64,'+base64.b64encode((D/'bg'/(k+'.jpg')).read_bytes()).decode() for k in ['kraft','paper','stack','frame','balls','bluegifts']}
+def door_slide(day, inner, bg=None):
     grouts = ""
     for x in (245, 600, 958):
         grouts += f'<div class="grout" style="left:{x}px;top:0;width:6px;height:1350px"></div>'
     for y in (230, 1210):
         grouts += f'<div class="grout" style="left:0;top:{y}px;width:1080px;height:6px"></div>'
-    return f'''<section class="slide"><div class="wall"></div>{grouts}
+    wall = f'<div class="wall"></div>{grouts}' if not bg else f'<div style="position:absolute;inset:0;background:url({BG[bg]}) center/cover"></div><div style="position:absolute;inset:0;background:linear-gradient(rgba(8,20,48,.35),rgba(8,20,48,.55))"></div>'
+    return f'''<section class="slide">{wall}
 <div class="niche"><div class="back"></div><div class="ceil"></div><div class="lamp"></div><div class="sl"></div><div class="sr"></div><div class="floor"></div></div>
 <div class="doorEdge"></div>
 <div class="door"><div class="knob"></div></div>
@@ -103,16 +105,16 @@ slides.append(door_slide(1, '''
 <div class="txt">Все ок, тільки зробіть, щоб реклама окупилась вже завтра</div><div class="t">10:14</div></div>
 <div style="height:64px"></div>
 <h2 style="font-size:90px">У подарунок</h2>
-<div class="sub" style="margin-top:26px;font-size:46px;line-height:1.25"><span class="a cond" style="font-weight:700;font-size:54px">бюджет $3 на день,</span><br>500 заявок<br>до кінця тижня<br>та звіт «на вчора»</div>'''))
+<div class="sub" style="margin-top:26px;font-size:46px;line-height:1.25"><span class="a cond" style="font-weight:700;font-size:54px">бюджет $3 на день,</span><br>500 заявок<br>до кінця тижня<br>та звіт «на вчора»</div>''', 'bluegifts'))
 
 slides.append(door_slide(2, '''
 <h2>Повідомлення<br>від клієнта<br><span class="a">о 23:47</span></h2>
 <div class="bub" style="margin-top:60px"><div class="who">Клієнт:</div>
-<div class="txt">А чому я не бачу свою рекламу? Вже 40 разів гортав стрічку</div><div class="t">23:47</div></div>'''))
+<div class="txt">А чому я не бачу свою рекламу? Вже 40 разів гортав стрічку</div><div class="t">23:47</div></div>''', 'balls'))
 
 slides.append(door_slide(3, '''
 <div class="card" style="margin-top:10px"><div class="k">Очікування клієнта</div><div class="v">300 заявок<br>по $2</div></div>
-<div class="card" style="margin-top:34px"><div class="k">Ваш бюджет:</div><div class="v" style="margin-top:70px">$5 і «ну ти ж профі»</div></div>'''))
+<div class="card" style="margin-top:34px"><div class="k">Ваш бюджет:</div><div class="v" style="margin-top:70px">$5 і «ну ти ж профі»</div></div>''', 'kraft'))
 
 slides.append(door_slide(4, '''
 <div class="sub cond" style="font-size:46px;line-height:1.1">Рекламний кабінет<br>заблокували.<br><b class="a" style="font-weight:800">Причина: просто так</b></div>
@@ -122,42 +124,40 @@ slides.append(door_slide(4, '''
   <div style="font:700 36px/1.2 'Roboto';margin-top:22px">Ваш рекламний акаунт обмежено</div>
   <div style="font:400 30px/1.3 'Roboto';margin-top:14px;color:#3d4d68">Ми розглянемо вашу апеляцію протягом 1–∞ робочих днів 🙂</div>
   <div style="margin-top:24px;display:inline-block;background:#0866ff;color:#fff;font:600 28px 'Roboto';padding:14px 26px;border-radius:10px">Подати апеляцію (знову)</div>
- </div></div>'''))
+ </div></div>''', 'stack'))
 
 slides.append(door_slide(5, '''
 <h2>Заявки<br>з реклами<br><span class="a">без креативів</span></h2>
-<div class="card" style="margin-top:50px"><div class="k">Ціль:</div><div class="v">1000 лідів до Нового року.<br>Фото товару будуть… колись.</div></div>'''))
+<div class="card" style="margin-top:50px"><div class="k">Ціль:</div><div class="v">1000 лідів до Нового року.<br>Фото товару будуть… колись.</div></div>''', 'paper'))
 
 slides.append(door_slide(6, '''
 <h2><span class="a">Коментар</span><br>під рекламою</h2>
 <div class="bub" style="margin-top:44px;padding:26px 36px 20px"><div class="txt">Ціна?</div><div class="t">14:24</div></div>
 <div class="bub me" style="margin-top:34px;padding:26px 36px 20px"><div class="txt">Вказана на банері та в описі 🙂</div><div class="t" style="color:#14213d">14:25</div></div>
-<div class="bub" style="margin-top:34px;padding:26px 36px 20px;width:330px"><div class="txt">+</div><div class="t">14:26</div></div>'''))
+<div class="bub" style="margin-top:34px;padding:26px 36px 20px;width:330px"><div class="txt">+</div><div class="t">14:26</div></div>''', 'bluegifts'))
 
 slides.append(door_slide(7, '''
 <h2>Термінова<br>задача<br><span class="a">на п’ятницю<br>о 17:59</span></h2>
 <div class="bub" style="margin-top:46px"><div class="who">Клієнт:</div>
-<div class="txt">Давай змінимо аудиторію, креатив і бюджет. Але щоб навчання не злетіло 🙏</div><div class="t">17:59</div></div>'''))
+<div class="txt">Давай змінимо аудиторію, креатив і бюджет. Але щоб навчання не злетіло 🙏</div><div class="t">17:59</div></div>''', 'balls'))
 
 slides.append(door_slide(8, '''
 <h2><span class="a">Нова</span><br>стратегія<br>просування</h2>
 <div class="sub" style="margin-top:26px">Бо кум сказав, що таргет<br>уже не працює, а сусід<br>у TikTok мільйон заробив</div>
-<div class="card" style="margin-top:44px;transform:rotate(2deg)"><div class="k" style="margin-bottom:14px">План:</div><div class="v">Перезапустити все.<br>Знову. 🔁</div></div>'''))
+<div class="card" style="margin-top:44px;transform:rotate(2deg)"><div class="k" style="margin-bottom:14px">План:</div><div class="v">Перезапустити все.<br>Знову. 🔁</div></div>''', 'stack'))
 
 # ---- wishes
-wishes = f'''<section class="slide" style="background:radial-gradient(circle at 50% 45%,#1f3d78 0%,#0d1b38 70%)">
-<div style="position:absolute;inset:0;background:url("{SNOW}");opacity:.9"></div>
-<div style="position:absolute;left:40px;width:1000px;top:120px;height:1110px;border-radius:120px;background:#eef4fd;box-shadow:0 30px 80px rgba(0,0,0,.5)"></div>
-<div style="position:absolute;left:110px;right:90px;top:330px">
- <div class="cond" style="font:900 118px/0.95 'Roboto Condensed';color:#183a78">Зі святами,<br>таргетологу!</div>
- <div class="cond" style="font:800 58px 'Roboto Condensed';color:#111a2e;margin-top:40px">Бажаю тобі:</div>
- <div style="margin-top:30px;font:400 38px/1.8 'Roboto';color:#1b2438">
-  ★&nbsp; Кабінетів без блокувань.<br>
-  ★&nbsp; Ціни за ліда, що тільки падає.<br>
-  ★&nbsp; Клієнтів, які дають креативи вчасно.<br>
-  ★&nbsp; Модерації за 5 хвилин, а <span style="text-decoration:line-through;text-decoration-color:#183a78;text-decoration-thickness:4px">не 5 днів</span>.
+wishes = f'''<section class="slide" style="background:url({BG['frame']}) center/cover">
+<div style="position:absolute;left:215px;right:170px;top:290px;color:#fff;text-align:center">
+ <div class="cond" style="font:900 100px/0.95 'Roboto Condensed';text-shadow:0 4px 24px rgba(0,0,0,.35)">Зі святами,<br><span style="color:#a9c8f0">таргетологу!</span></div>
+ <div class="cond" style="font:800 56px 'Roboto Condensed';margin-top:44px">Бажаю тобі:</div>
+ <div style="margin-top:26px;font:400 33px/1.45 'Roboto';color:#e6eefb">
+  <span style="color:#a9c8f0">★</span>&nbsp; Кабінетів без блокувань.<br><br>
+  <span style="color:#a9c8f0">★</span>&nbsp; Ціни за ліда, що тільки падає.<br><br>
+  <span style="color:#a9c8f0">★</span>&nbsp; Клієнтів, які дають креативи<br>вчасно.<br><br>
+  <span style="color:#a9c8f0">★</span>&nbsp; Модерації за 5 хвилин,<br>а <span style="text-decoration:line-through;text-decoration-color:#a9c8f0;text-decoration-thickness:4px">не 5 днів</span>.
  </div>
- <div class="serif" style="font-size:52px;color:#3a66b0;margin-top:18px">з любов’ю до ROAS ♥</div>
+ <div class="serif" style="font-size:54px;margin-top:22px">з любов’ю до ROAS ♥</div>
 </div>
 </section>'''
 slides.append(wishes)
