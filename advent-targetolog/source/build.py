@@ -1,7 +1,7 @@
 import base64, pathlib
 D = pathlib.Path(__file__).parent
 def b64(p): return "data:image/png;base64," + base64.b64encode((D/p).read_bytes()).decode()
-KEVIN = b64("kevin_cover.png"); ME = b64("me_top.png")
+KEVIN = b64("grinch_cover.png"); ME = b64("me_top.png")
 
 SNOW = ("data:image/svg+xml;utf8," +
  "<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='none' stroke='%23c9dbf5' stroke-width='2' opacity='.35'>"
@@ -80,14 +80,16 @@ row = lambda letters, x, y: "".join(
     f'<div class="tile" style="left:{x+i*150}px;top:{y}px">{c}</div>' for i, c in enumerate(letters))
 cover = f'''<section class="slide" style="background:#0d1b38 url({KEVIN}) center/cover">
 <style>
-.tile{{position:absolute;width:150px;height:176px;margin:-6px 0 0 -3px;background:rgba(235,242,253,.93);border:3px solid #fff;outline:2px solid rgba(235,242,253,.9);outline-offset:5px;
- display:flex;align-items:center;justify-content:center;font:900 120px/1 'Unbounded','Roboto Condensed';color:#183a78;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
+.tile{{position:absolute;width:150px;height:176px;margin:-6px 0 0 -3px;background:rgba(235,242,253,.16);border:3px solid #fff;outline:2px solid rgba(235,242,253,.9);outline-offset:5px;
+ display:flex;align-items:center;justify-content:center;font:900 120px/1 'Unbounded','Roboto Condensed';color:#fff;text-shadow:0 3px 14px rgba(10,25,60,.55);box-shadow:0 6px 18px rgba(0,0,0,.18)}}
+.tile.p{{background:rgba(236,243,253,.95);color:#183a78;text-shadow:none}}
 .tile.d{{background:#183a78;color:#eef4fd}}
 .long{{position:absolute;left:383px;top:1018px;width:614px;height:186px;background:#ecf3fd;color:#183a78!important;border:3px solid #fff;outline:2px solid rgba(235,242,253,.9);outline-offset:5px;
  display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond';font-style:italic;font-weight:600;font-size:104px;color:#eef4fd;box-shadow:0 6px 18px rgba(0,0,0,.25)}}
 .lbl{{position:absolute;top:80px;color:#eef4fd;font:600 30px 'Roboto Condensed';letter-spacing:1px}}
 </style>
 <div class="lbl" style="left:95px">targeting</div><div class="lbl" style="right:95px">blog</div>
+{row("АД",92,337).replace('class="tile"','class="tile p"')}{row("ВЕНТ-",242,512)}{row("КАЛЕН",92,685)}{row("ДАР",242,855)}
 
 <div class="long">таргетолога</div>
 </section>'''
