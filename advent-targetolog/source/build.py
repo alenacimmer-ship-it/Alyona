@@ -100,7 +100,7 @@ slides.append(door_slide(1, '''
 <div class="bub" style="margin-top:20px"><div class="who">Клієнт:</div>
 <div class="txt">Все ок, тільки зробіть, щоб реклама окупилась вже завтра</div><div class="t">10:14</div></div>
 <h2 style="margin-top:70px">У подарунок</h2>
-<div class="sub" style="margin-top:22px"><span class="a cond" style="font-weight:700">бюджет $50 на місяць,</span><br>креатив з 2019 року<br>та KPI як у маркетплейсу</div>'''))
+<div class="sub" style="margin-top:22px"><span class="a cond" style="font-weight:700">бюджет $3 на день,</span><br>500 заявок до кінця тижня<br>та звіт «на вчора»</div>'''))
 
 slides.append(door_slide(2, '''
 <h2>Повідомлення<br>від клієнта<br><span class="a">о 23:47</span></h2>
@@ -108,8 +108,8 @@ slides.append(door_slide(2, '''
 <div class="txt">А чому я не бачу свою рекламу? Вже 40 разів гортав стрічку</div><div class="t">23:47</div></div>'''))
 
 slides.append(door_slide(3, '''
-<div class="card" style="margin-top:10px"><div class="k">Очікування клієнта</div><div class="v">300 заявок на день<br>по 10 грн</div></div>
-<div class="card" style="margin-top:34px"><div class="k">Ваш бюджет:</div><div class="v" style="margin-top:70px">100 грн і «ну ти ж профі»</div></div>'''))
+<div class="card" style="margin-top:10px"><div class="k">Очікування клієнта</div><div class="v">300 заявок на день<br>по $0,20</div></div>
+<div class="card" style="margin-top:34px"><div class="k">Ваш бюджет:</div><div class="v" style="margin-top:70px">$5 і «ну ти ж профі»</div></div>'''))
 
 slides.append(door_slide(4, '''
 <div class="sub cond" style="font-size:46px;line-height:1.1">Рекламний кабінет<br>заблокували.<br><b class="a" style="font-weight:800">Причина: просто так</b></div>
