@@ -113,8 +113,9 @@ slides.append(door_slide(2, '''
 <div class="txt">А чому я не бачу свою рекламу? Вже 40 разів гортав стрічку</div><div class="t">23:47</div></div>''', 'balls'))
 
 slides.append(door_slide(3, '''
-<div class="card" style="margin-top:10px"><div class="k">Очікування клієнта</div><div class="v">300 заявок<br>по $2</div></div>
-<div class="card" style="margin-top:34px"><div class="k">Ваш бюджет:</div><div class="v" style="margin-top:70px">$5 і «ну ти ж профі»</div></div>''', 'kraft'))
+<div class="card" style="margin-top:10px"><div class="k" style="margin-bottom:12px">Клієнт хоче:</div><div class="v" style="font-size:50px">300 заявок</div></div>
+<div class="card" style="margin-top:28px"><div class="k" style="margin-bottom:12px">Дає бюджет:</div><div class="v" style="font-size:50px">$5</div></div>
+<div class="card" style="margin-top:28px"><div class="k" style="margin-bottom:12px">І додає:</div><div class="v" style="font-size:50px">«ну ти ж профі»</div></div>''', 'kraft'))
 
 slides.append(door_slide(4, '''
 <div class="sub cond" style="font-size:46px;line-height:1.1">Рекламний кабінет<br>заблокували.<br><b class="a" style="font-weight:800">Причина: просто так</b></div>
@@ -155,7 +156,7 @@ wishes = f'''<section class="slide" style="background:url({BG['frame']}) center/
   <span style="color:#a9c8f0">★</span>&nbsp; Кабінетів без блокувань.<br><br>
   <span style="color:#a9c8f0">★</span>&nbsp; Ціни за ліда, що тільки падає.<br><br>
   <span style="color:#a9c8f0">★</span>&nbsp; Клієнтів, які дають креативи<br>вчасно.<br><br>
-  <span style="color:#a9c8f0">★</span>&nbsp; Модерації за 5 хвилин,<br>а <span style="text-decoration:line-through;text-decoration-color:#a9c8f0;text-decoration-thickness:4px">не 5 днів</span>.
+  <span style="color:#a9c8f0">★</span>&nbsp; Модерації за 5 хвилин,<br>а не 5 днів.
  </div>
 </div>
 </section>'''
