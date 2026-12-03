@@ -157,7 +157,6 @@ wishes = f'''<section class="slide" style="background:url({BG['frame']}) center/
   <span style="color:#a9c8f0">★</span>&nbsp; Клієнтів, які дають креативи<br>вчасно.<br><br>
   <span style="color:#a9c8f0">★</span>&nbsp; Модерації за 5 хвилин,<br>а <span style="text-decoration:line-through;text-decoration-color:#a9c8f0;text-decoration-thickness:4px">не 5 днів</span>.
  </div>
- <div class="serif" style="font-size:54px;margin-top:22px">з любов’ю до ROAS ♥</div>
 </div>
 </section>'''
 slides.append(wishes)
