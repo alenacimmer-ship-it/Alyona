@@ -154,7 +154,7 @@ wishes = f'''<section class="slide" style="background:url({BG['frame']}) center/
  <div class="cond" style="font:800 56px 'Roboto Condensed';margin-top:44px">Бажаю тобі:</div>
  <div style="margin-top:26px;font:400 33px/1.45 'Roboto';color:#e6eefb">
   <span style="color:#a9c8f0">★</span>&nbsp; Кабінетів без блокувань.<br><br>
-  <span style="color:#a9c8f0">★</span>&nbsp; Заявок, які щоразу дешевшають.<br><br>
+  <span style="color:#a9c8f0">★</span>&nbsp; Ціни за ліда, що тільки падає.<br><br>
   <span style="color:#a9c8f0">★</span>&nbsp; Клієнтів, які дають креативи<br>вчасно.<br><br>
   <span style="color:#a9c8f0">★</span>&nbsp; Модерації за 5 хвилин,<br>а не 5 днів.
  </div>
