@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Давай знайомитись — карусель</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=block" rel="stylesheet">
+<style>
+  :root{
+    --navy:#14234a;
+    --navy-2:#1b2f5e;
+    --sky:#a9cdf2;
+    --pill:#d4e7fb;
+    --pill-text:#1d3262;
+    --white:#ffffff;
+    --soft:#dfe8f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Roboto Condensed',sans-serif;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:center}
+  .slide{position:relative;width:1080px;height:1350px;overflow:hidden;color:var(--white);background:var(--navy)}
+  .bg{position:absolute;inset:0;background-size:cover;background-repeat:no-repeat}
+  .shade{position:absolute;inset:0}
+  .content{position:absolute;left:72px;right:72px;bottom:84px}
+
+  .pill{display:inline-block;background:var(--pill);color:var(--pill-text);font-weight:700;font-size:25px;letter-spacing:.16em;text-transform:uppercase;padding:16px 30px;border-radius:40px;margin-bottom:40px}
+  h1{font-weight:700;font-size:62px;line-height:1.2;letter-spacing:-.005em}
+  h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--sky);font-size:1.14em;letter-spacing:0}
+  .rule{width:110px;height:4px;background:var(--sky);border-radius:2px;margin:36px 0 34px}
+  .label{font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin-bottom:22px}
+  ul{list-style:none}
+  li{font-weight:500;font-size:30px;line-height:1.3;padding-left:40px;position:relative;margin-bottom:20px;letter-spacing:.01em}
+  li::before{content:"";position:absolute;left:4px;top:15px;width:16px;height:3px;background:var(--sky);border-radius:2px}
+  p.body{font-weight:500;font-size:31px;line-height:1.6;letter-spacing:.01em}
+  p.note{font-weight:400;font-size:26px;line-height:1.55;color:var(--soft);margin-top:30px}
+  .handle{position:absolute;right:72px;top:64px;font-weight:500;font-size:22px;letter-spacing:.14em;color:rgba(255,255,255,.85);text-transform:uppercase}
+
+  .tile{position:absolute;background:#fff;border-radius:44px;padding:14px;box-shadow:0 24px 60px rgba(10,20,50,.35)}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;border-radius:32px}
+
+  .card{position:absolute;left:64px;right:64px;bottom:64px;background:rgba(27,66,130,.84);backdrop-filter:blur(8px);border-radius:28px;padding:56px 60px 60px}
+  .arrow{display:inline-flex;align-items:center;gap:16px;margin-top:38px;font-weight:700;font-size:26px;letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+  .arrow svg{width:64px;height:20px}
+</style>
+</head>
+<body>
+
+<!-- 1 · Обкладинка -->
+<section class="slide" id="s1">
+  <div class="bg" style="background-image:url(photos/blazer.jpg);background-position:center 14%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(20,35,74,0) 34%,rgba(20,35,74,.78) 56%,#14234a 74%)"></div>
+  <div class="handle">@alyonatsymmer</div>
+  <div class="content">
+    <div class="pill">Давай знайомитись 👋</div>
+    <h1>Привіт! Я Альона — і я <em>вчуся</em> таргету з нуля</h1>
+    <div class="rule"></div>
+    <p class="body">Мені 37, і я вирішила почати нову професію. Тут показую свій шлях чесно, крок за кроком.</p>
+    <div class="arrow">Гортай карусель
+      <svg viewBox="0 0 64 20"><path d="M0 10H60M50 2l10 8-10 8" fill="none" stroke="#a9cdf2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Про мене -->
+<section class="slide" id="s2">
+  <div class="bg" style="background-image:url(photos/lace.jpg);background-position:center 20%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(20,35,74,0) 55%,rgba(20,35,74,.85) 85%,#14234a 100%)"></div>
+  <div class="handle">@alyonatsymmer</div>
+  <div class="card">
+    <div class="pill">Про мене</div>
+    <h1>Мені 37, і я <em>опановую</em> нову професію</h1>
+    <div class="rule"></div>
+    <p class="body">Працюю на лакофарбовому заводі, а паралельно вчуся на таргетолога. Пішла в навчання, бо захотілося нових відкриттів, розвитку та перевірити себе в чомусь зовсім іншому.</p>
+  </div>
+</section>
+
+<!-- 3 · Чому таргет -->
+<section class="slide" id="s3">
+  <div class="bg" style="background-image:url(photos/table-flowers.jpg);background-size:150% auto;background-position:40% 55%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(20,35,74,.05) 10%,rgba(20,35,74,.6) 34%,rgba(20,35,74,.93) 50%,#14234a 66%)"></div>
+  <div class="tile" style="width:330px;height:430px;right:64px;top:70px;transform:rotate(4deg)">
+    <img src="photos/vyshyvanka.jpg" style="object-position:62% 18%" alt="">
+  </div>
+  <div class="content">
+    <div class="pill">Чому я пішла в таргет</div>
+    <h1>Не хочу все життя <em>боятися</em> починати нове</h1>
+    <div class="rule"></div>
+    <div class="label">Замість «вже пізно» — «а чому б ні?»</div>
+    <ul>
+      <li>нова професія</li>
+      <li>нові знання й відкриття</li>
+      <li>можливо, щось більше, ніж я зараз уявляю</li>
+    </ul>
+    <p class="note">Тож я просто почала. А що буде далі — покажу вам 💙</p>
+  </div>
+</section>
+
+<!-- 4 · Що таке таргет для мене -->
+<section class="slide" id="s4">
+  <div class="bg" style="background-image:url(photos/bouquet.jpg);background-position:center 8%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(20,35,74,0) 16%,rgba(20,35,74,.62) 38%,rgba(20,35,74,.93) 54%,#14234a 70%)"></div>
+  <div class="tile" style="width:250px;height:250px;right:64px;top:300px;transform:rotate(4deg);display:flex;align-items:center;justify-content:center">
+    <span style="font-size:150px;line-height:1">🎯</span>
+  </div>
+  <div class="content">
+    <div class="pill">Таргет для мене</div>
+    <h1>Це не просто <em>налаштувати</em> рекламу</h1>
+    <div class="rule"></div>
+    <div class="label">Це про те, щоб</div>
+    <ul>
+      <li>знайти свою аудиторію</li>
+      <li>зрозуміти, що їй справді потрібно</li>
+      <li>показати правильний продукт правильним людям у правильний момент</li>
+    </ul>
+    <p class="note">Поєднання креативу, аналітики та психології. А для мене ще й можливість відкрити в собі здібності, про які я раніше не знала.</p>
+  </div>
+</section>
+
+<!-- 5 · Заклик -->
+<section class="slide" id="s5">
+  <div class="bg" style="background-image:url(photos/vyshyvanka.jpg);background-position:30% 16%"></div>
+  <div class="shade" style="background:linear-gradient(180deg,rgba(20,35,74,0) 36%,rgba(20,35,74,.75) 56%,#14234a 74%)"></div>
+  <div class="handle">@alyonatsymmer</div>
+  <div class="content">
+    <div class="pill">Відкрита до співпраці ✨</div>
+    <h1>Потрібен <em>таргет</em> для твого бізнесу?</h1>
+    <div class="rule"></div>
+    <p class="body">Беруся за нові проєкти з радістю та відповідальністю. Пиши в Direct — обговоримо твою задачу 💬</p>
+    <div class="arrow">Написати @alyonatsymmer
+      <svg viewBox="0 0 64 20"><path d="M0 10H60M50 2l10 8-10 8" fill="none" stroke="#a9cdf2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
