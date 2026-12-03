@@ -140,7 +140,7 @@ slides.append(door_slide(6, '''
 slides.append(door_slide(7, '''
 <h2>Термінова<br>задача<br><span class="a">на п’ятницю<br>о 17:59</span></h2>
 <div class="bub" style="margin-top:46px"><div class="who">Клієнт:</div>
-<div class="txt">Давай змінимо аудиторію, креатив і бюджет. Але щоб навчання не злетіло 🙏</div><div class="t">17:59</div></div>''', 'balls'))
+<div class="txt">Давай змінимо аудиторію, креатив і бюджет. Але щоб реклама працювала так само добре 🙏</div><div class="t">17:59</div></div>''', 'balls'))
 
 slides.append(door_slide(8, '''
 <h2><span class="a">Нова</span><br>стратегія<br>просування</h2>
