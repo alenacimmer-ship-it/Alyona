@@ -5,17 +5,20 @@
 <title>Хайлайт Послуги</title>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
 <style>
-  :root{--navy:13,26,56;--pill-bg:#cfe4f8;--pill-text:#1c3f68;--accent:#a8d8f8}
+  :root{--navy:12,12,14;--pill-bg:rgba(255,255,255,.92);--pill-text:#1a1a1a;--accent:#a8d8f8}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#222;font-family:'Roboto Condensed',sans-serif;color:#fff}
+  .story h1,.story p,.story li,.story .sub,.story .cta,.story .label,.story .handle{text-shadow:0 2px 16px rgba(0,0,0,.55)}
   .story{position:relative;width:1080px;height:1920px;overflow:hidden;margin:0 auto 40px}
   .story > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .story::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:0}
+  .panel{z-index:1}
 
   .panel{position:absolute;left:0;right:0;padding:0 80px}
   .panel.bottom{bottom:0;padding-top:340px;padding-bottom:250px;
-    background:linear-gradient(to top,rgba(var(--navy),.97) 0%,rgba(var(--navy),.92) 60%,rgba(var(--navy),.55) 82%,rgba(var(--navy),0) 100%)}
+    background:linear-gradient(to top,rgba(var(--navy),.72) 0%,rgba(var(--navy),.6) 60%,rgba(var(--navy),.3) 82%,rgba(var(--navy),0) 100%)}
   .panel.top{top:0;padding-top:250px;padding-bottom:220px;
-    background:linear-gradient(to bottom,rgba(var(--navy),.96) 0%,rgba(var(--navy),.9) 62%,rgba(var(--navy),.5) 82%,rgba(var(--navy),0) 100%)}
+    background:linear-gradient(to bottom,rgba(var(--navy),.74) 0%,rgba(var(--navy),.62) 62%,rgba(var(--navy),.3) 82%,rgba(var(--navy),0) 100%)}
 
   .pill{display:inline-block;background:var(--pill-bg);color:var(--pill-text);font-weight:700;font-size:30px;
     letter-spacing:4px;text-transform:uppercase;padding:16px 32px 15px;border-radius:44px}
@@ -39,14 +42,14 @@
   .panel.top .handle{position:static;margin-top:34px}
 
   .sticker{position:absolute;z-index:3;right:80px;width:230px;height:230px;border-radius:46px;background:#fff;
-    box-shadow:0 18px 40px rgba(10,25,55,.4);display:flex;align-items:center;justify-content:center;padding:24px;transform:rotate(6deg)}
+    box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;transform:rotate(6deg)}
   .sticker img{max-width:100%;max-height:100%;display:block}
   .sticker.full{padding:0;overflow:hidden}
   .sticker.full img{width:100%;height:100%;object-fit:cover}
 
   /* обкладинка хайлайту */
   .cover{position:relative;width:1080px;height:1920px;margin:0 auto 40px;
-    background:radial-gradient(circle at 50% 50%,#24457a 0%,#13284f 45%,#0d1a38 100%);display:flex;align-items:center;justify-content:center}
+    background:radial-gradient(circle at 50% 50%,#3a3a3e 0%,#1e1e21 50%,#0f0f11 100%);display:flex;align-items:center;justify-content:center}
   .cover .ring{width:560px;height:560px;border-radius:50%;border:5px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center}
   .cover .t{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:150px;color:#fff;line-height:1}
   .cover .s{font-weight:700;font-size:34px;letter-spacing:8px;text-transform:uppercase;color:var(--accent);margin-top:18px}
