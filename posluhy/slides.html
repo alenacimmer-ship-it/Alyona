@@ -60,11 +60,15 @@
   /* підкладка: темно-синій градієнт знизу на всю ширину */
   .card{left:0!important;right:0!important;bottom:0!important;border-radius:0;backdrop-filter:none;
     padding:300px 72px 72px!important;
-    background:linear-gradient(to top, rgba(13,26,56,.97) 0%, rgba(13,26,56,.93) 55%, rgba(13,26,56,.6) 78%, rgba(13,26,56,0) 100%)}
+    background:linear-gradient(to top, rgba(12,12,14,.84) 0%, rgba(12,12,14,.74) 55%, rgba(12,12,14,.38) 78%, rgba(12,12,14,0) 100%)}
   .card .sticker{top:110px!important}
   :root{--accent:#a8d8f8}
   h1 em{font-size:1.18em}
   .price{font-weight:700;font-size:1.45em;color:#fff;letter-spacing:.5px}
+  .slide::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28)}
+  .card{z-index:1}
+  .card h1,.card p,.card li,.card .label{text-shadow:0 2px 16px rgba(0,0,0,.55)}
+  .sticker{box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
 </style>
 </head>
 <body>
@@ -74,8 +78,8 @@
   <img class="bg" src="photos/portrait.jpg" style="top:-230px;height:auto;bottom:auto">
   <div class="card" style="bottom:64px">
     <div class="sticker full" style="width:185px;height:185px;right:24px;top:-105px;border-radius:38px"><img src="photos/icon-meta.jpg"></div>
-    <span class="pill">Мої послуги як таргетолог</span>
-    <h1>Твій бізнес заслуговує <em>на більше</em> клієнтів</h1>
+    <div class="label" style="margin-bottom:0">Мої послуги як таргетолог</div>
+    <h1 style="margin-top:18px">Твій бізнес заслуговує <em>на більше</em> клієнтів</h1>
     <div class="rule"></div>
     <p class="txt">Хочеш нових заявок, але не знаєш, як правильно запустити рекламу? Я знайду твою аудиторію, налаштую таргет і допоможу вибудувати стабільний потік клієнтів.</p>
     <p class="note"><em>Гортай</em> і обирай свій формат співпраці →</p>
@@ -87,8 +91,8 @@
   <img class="bg" src="photos/flowers.jpg" style="object-position:50% 20%">
   <div class="card" style="bottom:64px">
     <div class="sticker"><img src="photos/icon-check.jpg"></div>
-    <span class="pill">Формат 1 · тест 14 днів 🚀</span>
-    <h1>Спробуй таргет <em>без</em> довгих зобов'язань</h1>
+    <div class="label" style="margin-bottom:0">Формат 1 · тест 14 днів 🚀</div>
+    <h1 style="margin-top:18px">Спробуй таргет <em>без</em> довгих зобов'язань</h1>
     <div class="rule"></div>
     <div class="label">Що входить</div>
     <ul class="list">
@@ -107,8 +111,8 @@
   <img class="bg" src="photos/profile.jpg" style="object-position:50% 100%">
   <div class="card" style="bottom:64px">
     <div class="sticker"><img src="photos/icon-calc.jpg"></div>
-    <span class="pill">Формат 2 · ведення на місяць 📊</span>
-    <h1>Ти займаєшся бізнесом — я <em>твоєю</em> рекламою</h1>
+    <div class="label" style="margin-bottom:0">Формат 2 · ведення на місяць 📊</div>
+    <h1 style="margin-top:18px">Ти займаєшся бізнесом — я <em>твоєю</em> рекламою</h1>
     <div class="rule"></div>
     <div class="label">Що входить</div>
     <ul class="list">
@@ -127,8 +131,8 @@
 <section class="slide compact" id="s4">
   <img class="bg" src="photos/consult.jpg" style="top:-150px;height:auto;bottom:auto">
   <div class="card" style="bottom:64px">
-    <span class="pill">Формат 3 · консультація 💬</span>
-    <h1>Хочеш запускати рекламу <em>самостійно</em>?</h1>
+    <div class="label" style="margin-bottom:0">Формат 3 · консультація 💬</div>
+    <h1 style="margin-top:18px">Хочеш запускати рекламу <em>самостійно</em>?</h1>
     <div class="rule"></div>
     <div class="label">Що входить</div>
     <ul class="list">
@@ -147,8 +151,8 @@
   <img class="bg" src="photos/selfie.jpg" style="object-position:50% 0%">
   <div class="card" style="bottom:64px">
     <div class="sticker"><img src="photos/icon-chat.jpg"></div>
-    <span class="pill">Давай знайомитись 🤍</span>
-    <h1>Не знаєш, що тобі <em>підійде</em>?</h1>
+    <div class="label" style="margin-bottom:0">Давай знайомитись 🤍</div>
+    <h1 style="margin-top:18px">Не знаєш, що тобі <em>підійде</em>?</h1>
     <div class="rule"></div>
     <p class="txt">Хочеш спробувати — почни з тесту. Хочеш делегувати — обирай ведення. Хочеш запускати самостійно — бери консультацію.</p>
     <p class="note">💌 Напиши мені в Direct слово <em>«ТАРГЕТ»</em> — обговоримо твій бізнес і підберемо формат співпраці.</p>
