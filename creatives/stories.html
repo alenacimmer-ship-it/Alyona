@@ -10,63 +10,63 @@
   body { background: #222; display: flex; flex-wrap: wrap; gap: 40px; padding: 40px; font-family: Montserrat, sans-serif; }
   .story { width: 1080px; height: 1920px; position: relative; overflow: hidden; flex: none; }
   .tag { position: absolute; top: 120px; left: 80px; font: 600 28px Montserrat; letter-spacing: 6px; text-transform: uppercase; }
-  .btn { display: inline-block; font: 700 40px Montserrat; padding: 38px 70px; border-radius: 100px; }
+  .btn { display: inline-block; font: 700 40px Montserrat; padding: 30px 64px; border-radius: 100px; }
   svg { display: block; }
 
   /* 1. NAIL / BEAUTY */
   .s1 { background: linear-gradient(170deg, #f7e7e1 0%, #efd3c9 60%, #e6bfb2 100%); color: #5b3a33; }
-  .s1 .arch { position: absolute; left: 140px; top: 300px; width: 800px; height: 980px; border-radius: 400px 400px 0 0; background: linear-gradient(180deg, #fff8f5, #f3d9d0); box-shadow: 0 40px 80px rgba(120,60,50,.15); }
-  .s1 .brand { position: absolute; top: 120px; width: 100%; text-align: center; font: 600 44px 'Cormorant Garamond'; letter-spacing: 14px; }
-  .s1 h1 { position: absolute; top: 1330px; width: 100%; text-align: center; font: 500 120px/1 'Cormorant Garamond'; }
+  .s1 .arch { transform-origin: top center; transform: scale(.85); position: absolute; left: 140px; top: 370px; width: 800px; height: 980px; border-radius: 400px 400px 0 0; background: linear-gradient(180deg, #fff8f5, #f3d9d0); box-shadow: 0 40px 80px rgba(120,60,50,.15); }
+  .s1 .brand { position: absolute; top: 290px; width: 100%; text-align: center; font: 600 44px 'Cormorant Garamond'; letter-spacing: 14px; }
+  .s1 h1 { position: absolute; top: 1225px; width: 100%; text-align: center; font: 500 120px/1 'Cormorant Garamond'; }
   .s1 h1 i { font-style: italic; color: #b8735f; }
-  .s1 .sub { position: absolute; top: 1500px; width: 100%; text-align: center; font: 500 36px Montserrat; letter-spacing: 2px; }
-  .s1 .badge { position: absolute; right: 90px; top: 1020px; width: 260px; height: 260px; border-radius: 50%; background: #5b3a33; color: #f7e7e1; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); }
+  .s1 .sub { position: absolute; top: 1375px; width: 100%; text-align: center; font: 500 36px Montserrat; letter-spacing: 2px; }
+  .s1 .badge { position: absolute; right: 90px; top: 990px; width: 260px; height: 260px; border-radius: 50%; background: #5b3a33; color: #f7e7e1; display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(-12deg); }
   .s1 .badge b { font: 600 110px/1 'Cormorant Garamond'; }
   .s1 .badge span { font: 600 20px/1.3 Montserrat; letter-spacing: 1px; text-align:center; }
-  .s1 .cta { position: absolute; top: 1620px; width: 100%; text-align: center; }
+  .s1 .cta { position: absolute; top: 1455px; width: 100%; text-align: center; }
   .s1 .cta .btn { background: #5b3a33; color: #fff; font-weight: 600; letter-spacing: 3px; font-size: 32px; }
 
   /* 2. COFFEE */
   .s2 { background: #2b1a12; color: #f3e3cf; }
   .s2 .glow { position: absolute; width: 1100px; height: 1100px; left: -10px; top: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(214,140,70,.45), transparent 65%); }
-  .s2 .brand { position: absolute; top: 120px; left: 80px; font: 900 40px Unbounded; letter-spacing: 2px; }
+  .s2 .brand { position: absolute; top: 290px; left: 80px; font: 900 40px Unbounded; letter-spacing: 2px; }
   .s2 .brand span { color: #e09a52; }
-  .s2 .menu { position: absolute; top: 128px; right: 80px; font: 600 26px Montserrat; letter-spacing: 5px; border: 2px solid #f3e3cf55; padding: 10px 24px; border-radius: 40px; }
-  .s2 h1 { position: absolute; top: 290px; left: 80px; font: 900 150px/0.95 Unbounded; text-transform: uppercase; }
+  .s2 .menu { position: absolute; top: 298px; right: 80px; font: 600 26px Montserrat; letter-spacing: 5px; border: 2px solid #f3e3cf55; padding: 10px 24px; border-radius: 40px; }
+  .s2 h1 { position: absolute; top: 380px; left: 80px; font: 900 128px/0.95 Unbounded; text-transform: uppercase; }
   .s2 h1 span { color: #e09a52; }
-  .s2 .cup { position: absolute; left: 230px; top: 720px; }
-  .s2 .price { position: absolute; right: 80px; top: 1380px; text-align: right; }
+  .s2 .cup { height: 490px; width: 460px; position: absolute; left: 300px; top: 760px; }
+  .s2 .price { position: absolute; right: 80px; top: 1265px; text-align: right; }
   .s2 .price b { font: 700 140px/1 Unbounded; color: #e09a52; }
   .s2 .price span { display: block; font: 500 34px Montserrat; opacity: .8; margin-top: 10px; }
-  .s2 .note { position: absolute; left: 80px; top: 1400px; font: 500 36px/1.5 Montserrat; max-width: 480px; }
-  .s2 .cta { position: absolute; left: 80px; top: 1640px; }
+  .s2 .note { position: absolute; left: 80px; top: 1280px; font: 500 34px/1.5 Montserrat; max-width: 440px; }
+  .s2 .cta { position: absolute; left: 80px; top: 1460px; }
   .s2 .btn { background: #e09a52; color: #2b1a12; }
 
   /* 3. FITNESS */
   .s3 { background: #0b0b0b; color: #fff; }
-  .s3 .stripe { position: absolute; width: 1600px; height: 260px; background: #c6ff00; transform: rotate(-14deg); left: -260px; top: 860px; }
-  .s3 .stripe2 { position: absolute; width: 1600px; height: 40px; background: #c6ff00; transform: rotate(-14deg); left: -260px; top: 1180px; opacity: .5; }
-  .s3 .brand { position: absolute; top: 120px; left: 80px; font: 700 46px Oswald; letter-spacing: 6px; }
+  .s3 .stripe { position: absolute; width: 1600px; height: 260px; background: #c6ff00; transform: rotate(-14deg); left: -260px; top: 780px; }
+  .s3 .stripe2 { position: absolute; width: 1600px; height: 40px; background: #c6ff00; transform: rotate(-14deg); left: -260px; top: 1100px; opacity: .5; }
+  .s3 .brand { position: absolute; top: 290px; left: 80px; font: 700 46px Oswald; letter-spacing: 6px; }
   .s3 .brand span { color: #c6ff00; }
-  .s3 h1 { position: absolute; top: 300px; left: 70px; font: 700 210px/0.88 Oswald; text-transform: uppercase; }
+  .s3 h1 { position: absolute; top: 370px; left: 70px; font: 700 160px/0.88 Oswald; text-transform: uppercase; }
   .s3 h1 .o { -webkit-text-stroke: 4px #fff; color: transparent; }
-  .s3 .free { position: absolute; top: 895px; left: -260px; width: 1600px; text-align: center; white-space: nowrap; transform: rotate(-14deg); font: 700 140px Oswald; color: #0b0b0b; text-transform: uppercase; letter-spacing: 4px; }
-  .s3 .list { position: absolute; top: 1330px; left: 80px; font: 600 40px/1.9 Montserrat; }
+  .s3 .free { position: absolute; top: 815px; left: -260px; width: 1600px; text-align: center; white-space: nowrap; transform: rotate(-14deg); font: 700 140px Oswald; color: #0b0b0b; text-transform: uppercase; letter-spacing: 4px; }
+  .s3 .list { position: absolute; top: 1250px; left: 80px; font: 600 38px/1.7 Montserrat; }
   .s3 .list div::before { content: ''; display: inline-block; width: 22px; height: 22px; background: #c6ff00; margin-right: 26px; vertical-align: middle; transform: rotate(45deg); }
-  .s3 .cta { position: absolute; top: 1640px; left: 80px; }
+  .s3 .cta { position: absolute; top: 1450px; left: 80px; }
   .s3 .btn { background: #c6ff00; color: #0b0b0b; border-radius: 0; font-family: Oswald; font-size: 46px; letter-spacing: 4px; text-transform: uppercase; }
 
   /* 4. REAL ESTATE */
   .s4 { background: linear-gradient(180deg, #0f1e33 0%, #16304f 55%, #1d3d63 100%); color: #fff; }
-  .s4 .brand { position: absolute; top: 120px; left: 80px; font: 700 34px Montserrat; letter-spacing: 10px; color: #d4b26a; }
-  .s4 .city { position: absolute; left: 0; bottom: 560px; }
-  .s4 h1 { position: absolute; top: 230px; left: 80px; font: 900 118px/1.02 'Playfair Display'; }
+  .s4 .brand { position: absolute; top: 290px; left: 80px; font: 700 34px Montserrat; letter-spacing: 10px; color: #d4b26a; }
+  .s4 .city { position: absolute; left: 0; bottom: 640px; }
+  .s4 h1 { position: absolute; top: 370px; left: 80px; font: 900 104px/1.02 'Playfair Display'; }
   .s4 h1 i { color: #d4b26a; }
-  .s4 .facts { position: absolute; top: 1400px; left: 80px; right: 80px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .s4 .facts { position: absolute; top: 1290px; left: 80px; right: 80px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
   .s4 .facts div { border-top: 3px solid #d4b26a; padding-top: 24px; }
   .s4 .facts b { display: block; font: 700 64px 'Playfair Display'; color: #d4b26a; }
-  .s4 .facts span { font: 500 28px/1.3 Montserrat; opacity: .85; }
-  .s4 .cta { position: absolute; top: 1660px; left: 80px; }
+  .s4 .facts span { font: 500 26px/1.3 Montserrat; opacity: .85; }
+  .s4 .cta { position: absolute; top: 1460px; left: 80px; }
   .s4 .btn { background: #d4b26a; color: #0f1e33; border-radius: 8px; letter-spacing: 2px; font-size: 34px; }
 
   /* 5. ONLINE COURSE */
@@ -74,7 +74,7 @@
   .s5 .blob { position: absolute; border-radius: 50%; filter: blur(4px); }
   .s5 .b1 { width: 700px; height: 700px; background: #ff6bcb; right: -220px; top: 200px; }
   .s5 .b2 { width: 520px; height: 520px; background: #ffd23f; left: -200px; top: 1150px; }
-  .s5 .card { position: absolute; left: 70px; right: 70px; top: 330px; background: #fff; color: #1b1240; border-radius: 48px; padding: 70px; box-shadow: 0 40px 0 #1b1240; }
+  .s5 .card { position: absolute; left: 70px; right: 70px; top: 380px; background: #fff; color: #1b1240; border-radius: 48px; padding: 70px; box-shadow: 0 40px 0 #1b1240; }
   .s5 .pill { display: inline-block; background: #ffd23f; font: 800 28px Montserrat; padding: 14px 30px; border-radius: 40px; letter-spacing: 2px; }
   .s5 h1 { font: 900 84px/1.08 Unbounded; margin: 40px 0 36px; }
   .s5 h1 span { color: #5b3cf5; }
@@ -83,45 +83,45 @@
   .s5 .date div { flex: 1; background: #f1edff; border-radius: 28px; padding: 30px; }
   .s5 .date b { display: block; font: 700 56px Unbounded; color: #5b3cf5; }
   .s5 .date span { font: 600 26px Montserrat; color: #4a4168; }
-  .s5 .brand { position: absolute; top: 120px; left: 80px; font: 700 34px Unbounded; }
-  .s5 .cta { position: absolute; top: 1620px; width: 100%; text-align: center; }
+  .s5 .brand { position: absolute; top: 290px; left: 80px; font: 700 34px Unbounded; }
+  .s5 .cta { position: absolute; top: 1460px; width: 100%; text-align: center; }
   .s5 .btn { background: #1b1240; color: #fff; font-size: 42px; }
-  .s5 .arrow { position: absolute; right: 120px; top: 1450px; }
+  .s5 .arrow { position: absolute; right: 120px; top: 1340px; }
 
   /* 6. FASHION */
   .s6 { background: #efece6; color: #111; }
-  .s6 .brand { position: absolute; top: 120px; width: 100%; text-align: center; font: 700 52px 'Playfair Display'; letter-spacing: 22px; }
-  .s6 .frame { position: absolute; left: 110px; top: 300px; width: 860px; height: 1080px; background: #111; overflow: hidden; }
+  .s6 .brand { position: absolute; top: 290px; width: 100%; text-align: center; font: 700 52px 'Playfair Display'; letter-spacing: 22px; }
+  .s6 .frame { position: absolute; left: 110px; top: 390px; width: 860px; height: 930px; background: #111; overflow: hidden; }
   .s6 .frame .red { position: absolute; width: 560px; height: 560px; border-radius: 50%; background: #d7261e; right: -120px; top: 120px; }
   .s6 .frame .txt { position: absolute; left: 60px; bottom: 60px; color: #efece6; font: 900 230px/0.82 'Playfair Display'; letter-spacing: -6px; }
   .s6 .frame .txt i { color: #d7261e; }
   .s6 .frame .season { position: absolute; left: 60px; top: 60px; color: #efece6; font: 600 28px Montserrat; letter-spacing: 8px; }
-  .s6 .sale { position: absolute; top: 1430px; width: 100%; text-align: center; font: 500 44px Montserrat; letter-spacing: 3px; }
+  .s6 .sale { position: absolute; top: 1360px; width: 100%; text-align: center; font: 500 40px Montserrat; letter-spacing: 1px; }
   .s6 .sale b { color: #d7261e; font-weight: 800; }
-  .s6 .cta { position: absolute; top: 1620px; width: 100%; text-align: center; }
+  .s6 .cta { position: absolute; top: 1450px; width: 100%; text-align: center; }
   .s6 .btn { background: transparent; border: 3px solid #111; border-radius: 0; color: #111; letter-spacing: 8px; font-size: 32px; }
 
   /* 7. PIZZA */
   .s7 { background: #ffc61a; color: #1d1d1d; }
-  .s7 .brand { position: absolute; top: 120px; left: 80px; font: 400 44px 'Rubik Mono One'; color: #e3261c; }
-  .s7 h1 { position: absolute; top: 260px; left: 70px; font: 400 230px/0.9 'Rubik Mono One'; color: #e3261c; }
-  .s7 h1 span { color: #1d1d1d; font-size: 120px; display: block; margin-top: 20px; }
-  .s7 .pizza { position: absolute; right: -330px; top: 700px; }
-  .s7 .sticker { position: absolute; left: 80px; top: 1090px; background: #1d1d1d; color: #ffc61a; font: 800 40px/1.2 Montserrat; padding: 34px 44px; border-radius: 28px; transform: rotate(-5deg); }
-  .s7 .info { position: absolute; left: 80px; top: 1340px; font: 700 40px/1.5 Montserrat; background: #ffc61a; padding: 10px 24px 10px 0; border-radius: 0 20px 20px 0; }
-  .s7 .cta { position: absolute; top: 1640px; left: 80px; }
+  .s7 .brand { position: absolute; top: 290px; left: 80px; font: 400 44px 'Rubik Mono One'; color: #e3261c; }
+  .s7 h1 { width: max-content; position: absolute; top: 360px; left: 70px; font: 400 200px/0.9 'Rubik Mono One'; color: #e3261c; }
+  .s7 h1 span { color: #1d1d1d; font-size: 100px; display: block; width: max-content; margin-top: 20px; }
+  .s7 .pizza { position: absolute; right: -330px; top: 780px; }
+  .s7 .sticker { position: absolute; left: 80px; top: 1040px; background: #1d1d1d; color: #ffc61a; font: 800 40px/1.2 Montserrat; padding: 34px 44px; border-radius: 28px; transform: rotate(-5deg); }
+  .s7 .info { position: absolute; left: 80px; top: 1290px; font: 700 40px/1.5 Montserrat; background: #ffc61a; padding: 10px 24px 10px 0; border-radius: 0 20px 20px 0; }
+  .s7 .cta { position: absolute; top: 1465px; left: 80px; }
   .s7 .btn { background: #e3261c; color: #fff; }
 
   /* 8. DENTAL */
   .s8 { background: #f4fbfb; color: #0e3b43; }
-  .s8 .bg { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; background: #d6f1ef; left: -110px; top: 260px; }
-  .s8 .brand { position: absolute; top: 120px; left: 80px; font: 700 40px Comfortaa; }
+  .s8 .bg { position: absolute; width: 1300px; height: 1300px; border-radius: 50%; background: #d6f1ef; left: -110px; top: 340px; }
+  .s8 .brand { position: absolute; top: 290px; left: 80px; font: 700 40px Comfortaa; }
   .s8 .brand span { color: #19a7a0; }
-  .s8 .tooth { position: absolute; left: 50%; transform: translateX(-50%); top: 330px; }
-  .s8 h1 { position: absolute; top: 1080px; width: 100%; text-align: center; font: 800 96px/1.08 Montserrat; }
+  .s8 .tooth { position: absolute; left: 50%; transform: translateX(-50%); top: 370px; }
+  .s8 h1 { position: absolute; top: 1060px; width: 100%; text-align: center; font: 800 86px/1.08 Montserrat; }
   .s8 h1 span { color: #19a7a0; }
-  .s8 .sub { position: absolute; top: 1330px; width: 100%; text-align: center; font: 500 38px/1.5 Montserrat; color: #3d6a70; }
-  .s8 .cta { position: absolute; top: 1620px; width: 100%; text-align: center; }
+  .s8 .sub { position: absolute; top: 1275px; width: 100%; text-align: center; font: 500 38px/1.5 Montserrat; color: #3d6a70; }
+  .s8 .cta { position: absolute; top: 1455px; width: 100%; text-align: center; }
   .s8 .btn { background: #19a7a0; color: #fff; box-shadow: 0 20px 40px rgba(25,167,160,.35); }
 
   /* HIGHLIGHT COVER */
@@ -219,8 +219,8 @@
   </svg>
   <div class="facts">
     <div><b>32 000$</b><span>ціна від</span></div>
-    <div><b>0%</b><span>розстрочка<br>на 24 міс.</span></div>
-    <div><b>2027</b><span>здача<br>будинку</span></div>
+    <div><b>0%</b><span>розстрочка 24 міс.</span></div>
+    <div><b>2027</b><span>здача будинку</span></div>
   </div>
   <div class="cta"><span class="btn">ОТРИМАТИ ПЛАНУВАННЯ</span></div>
 </div>
@@ -265,7 +265,7 @@
 <!-- 7. Піца -->
 <div class="story s7" id="s7">
   <div class="brand">PIZZA FIRE</div>
-  <h1>2+1<span>піца в подарунок</span></h1>
+  <h1>2+1<span>піца в<br>подарунок</span></h1>
   <svg class="pizza" width="900" height="900" viewBox="0 0 900 900">
     <circle cx="450" cy="450" r="440" fill="#c9761e"/>
     <circle cx="450" cy="450" r="390" fill="#f4a63a"/>
