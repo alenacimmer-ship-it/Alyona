@@ -1,0 +1,102 @@
+<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Roboto:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>:root{--b1:#1f5f9c;--b2:#143f6b;--pill:#b3def8;--pillt:#1a4b7a;--line:#58a1d3;--soft:#dcecf9;--bg:#eef5fc;--ink:#14263f;--dark:#165496}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;font-family:"Roboto Condensed",sans-serif}
+.slide{width:1080px;height:1350px;position:relative;overflow:hidden;margin-bottom:20px;color:var(--ink)}
+.grid{background-color:var(--bg);background-image:linear-gradient(#cfe2f3 2px,transparent 2px),linear-gradient(90deg,#cfe2f3 2px,transparent 2px);background-size:135px 135px;background-position:-2px -2px}
+.sky{background:#dcecf9}
+.photo{background-size:cover;background-position:center;color:#fff}
+.photo::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,63,107,.35),rgba(20,63,107,.55))}
+.cover::before{background:linear-gradient(180deg,rgba(20,63,107,.25) 0,rgba(20,63,107,0) 25%,rgba(20,63,107,0) 45%,rgba(20,63,107,.9) 75%,#143f6b 100%)}
+.top{position:absolute;left:72px;right:72px;top:62px;display:flex;justify-content:space-between;align-items:center;font-size:26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;z-index:3}
+.top .n{letter-spacing:.04em;font-size:30px;padding:8px 22px;border-radius:30px;background:#fff;color:var(--b1)}
+.photo .top .n{background:rgba(255,255,255,.18);color:#fff}
+.inner{position:absolute;left:72px;right:72px;top:150px;z-index:2}
+.tag{display:inline-block;background:var(--dark);color:#fff;font-weight:700;font-size:26px;letter-spacing:.14em;text-transform:uppercase;padding:12px 30px;border-radius:40px}
+.tag.l{background:var(--pill);color:var(--pillt)}
+h2{font-weight:800;font-size:74px;line-height:1.02;text-transform:uppercase;margin-top:28px}
+.sub{font-family:Roboto;font-size:34px;margin-top:20px;color:#3d5878}
+.photo .sub{color:var(--soft)}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.win{background:#fff;border-radius:34px;box-shadow:0 24px 60px rgba(20,63,107,.18);padding:34px 44px 40px;margin-top:44px;color:var(--ink)}
+.dots{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.dots i{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--ink);margin-right:9px}
+.dots b{font-size:34px;font-weight:400;color:var(--ink)}
+.flow{display:flex;flex-direction:column;align-items:center}
+.st{background:var(--soft);border-radius:20px;padding:24px 30px;font-family:Roboto;font-size:34px;text-align:center;color:var(--pillt)}
+.st.d{background:var(--dark);color:#fff;font-weight:500}
+.ar{width:3px;height:40px;background:var(--dark);position:relative;margin:4px 0}
+.ar::after{content:"";position:absolute;left:-8px;bottom:-4px;border:9.5px solid transparent;border-top:13px solid var(--dark);border-bottom:0}
+.note{display:inline-block;margin-top:30px;background:var(--ink);color:#fff;border-radius:30px;padding:10px 26px;font-family:Roboto;font-size:24px}
+/* numbers */
+.nr{display:grid;grid-template-columns:1fr 200px;align-items:center;column-gap:20px}
+.nb{background:#f4f9fd;border-radius:18px;padding:18px 30px;font-family:Roboto;font-size:32px}
+.nb b{font-family:"Roboto Condensed";font-size:46px;color:var(--dark);margin-right:14px}
+.mt{justify-self:end;background:var(--pill);color:var(--pillt);font-weight:700;font-size:27px;border-radius:30px;padding:8px 22px}
+.gap{height:46px;position:relative}
+.gap::before{content:"";position:absolute;left:60px;top:4px;bottom:4px;width:3px;background:var(--dark)}
+.gap span{position:absolute;right:0;top:4px;background:var(--pill);color:var(--pillt);font-weight:700;font-size:25px;border-radius:30px;padding:5px 20px}
+.foot{font-family:Roboto;font-size:23px;color:#6b819c;margin-top:22px}
+/* leak */
+.leak{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center}
+.leak .h{height:3px;background:var(--dark);position:relative}
+.leak .h::after{content:"";position:absolute;right:-2px;top:-8px;border:9.5px solid transparent;border-left:13px solid var(--dark);border-right:0}
+.down{width:calc(50% - 35px);display:flex;flex-direction:column;align-items:center}
+.down .v{border-left:3px dashed var(--dark);height:56px;position:relative}
+.down .v span{position:absolute;left:14px;top:12px;white-space:nowrap;font-size:22px;letter-spacing:.08em;color:#6b819c;text-transform:uppercase}
+.ghost{width:100%;border:3px dashed #8fb3d6;border-radius:20px;padding:20px;text-align:center;font-family:Roboto;font-size:32px;color:#6b819c}
+.sign{margin-top:30px;background:var(--bg);border-radius:18px;padding:18px 26px;font-family:Roboto;font-size:30px}
+.sign b{font-family:"Roboto Condensed";color:var(--dark);text-transform:uppercase;letter-spacing:.08em;font-size:26px;margin-right:10px}
+.why{font-size:52px;color:var(--dark);margin:26px 0 6px}
+.rs{list-style:none}
+.rs li{display:flex;gap:26px;align-items:baseline;border-top:2px solid #e3edf7;padding:20px 0;font-family:Roboto;font-size:32px;line-height:1.3}
+.rs li em{font-style:normal;font-family:"Roboto Condensed";font-weight:700;color:var(--line);font-size:26px}
+/* map + fix */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.col h4{font-size:26px;letter-spacing:.14em;text-transform:uppercase;text-align:center;margin-bottom:16px;color:var(--dark)}
+.fx{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;margin-bottom:22px}
+.fx .st{font-size:29px;padding:22px 20px}.fx .st.d{font-family:"Roboto Condensed";font-weight:700;font-size:31px}
+/* cover/final */
+.cv{position:absolute;left:72px;right:72px;bottom:80px;z-index:2}
+.cv .hand{font-size:64px;color:var(--pill);transform:rotate(-2deg);display:inline-block}
+.cv h1{font-weight:800;font-size:112px;line-height:.98;text-transform:uppercase;margin-top:10px}
+.big{display:inline-block;margin-top:30px;background:#fff;color:var(--dark);font-weight:800;font-size:50px;text-transform:uppercase;border-radius:60px;padding:16px 44px}
+.scroll{position:absolute;right:72px;bottom:40px;z-index:3;font-size:24px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+.fin{position:absolute;left:72px;right:72px;bottom:110px;background:rgba(220,236,249,.96);border-radius:34px;padding:50px 54px;z-index:2;color:var(--ink)}
+.fin .hand{font-size:56px;color:var(--dark)}
+.fin h3{font-weight:800;font-size:68px;line-height:1.02;text-transform:uppercase;margin-top:6px}
+.fin p{font-family:Roboto;font-size:32px;margin-top:18px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.opts span{background:#fff;border-radius:40px;text-align:center;padding:16px 0;font-weight:700;font-size:38px;color:var(--dark)}
+.save{position:absolute;left:72px;bottom:46px;z-index:3;font-size:25px;letter-spacing:.12em;font-weight:500}
+.h{position:relative}.h::after{content:"";position:absolute;right:-2px;top:-8px;border:9.5px solid transparent;border-left:13px solid var(--dark);border-right:0}
+.rs li{font-size:34px;padding:24px 0}.leak .st,.ghost{font-size:33px}.win{padding:36px 46px 44px}
+.photo .top{text-shadow:0 1px 8px rgba(0,0,0,.35)}
+#s10::before{background:linear-gradient(180deg,rgba(20,63,107,.45),rgba(20,63,107,.1) 30%,rgba(20,63,107,.2))}
+#s6 .rs li{font-size:32px;padding:20px 0}
+</style></head><body>
+<section class="slide photo cover" id="s1" style="background-image:url(img/cover.jpg)"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">1/10</span></span></div><div class="cv"><span class="tag l">серія 01 · аналітика реклами</span><br><span class="hand" style="margin-top:26px">перевір свою рекламу</span>
+<h1>Реклама<br>«не працює»?</h1><span class="big">Знайдемо, де злам</span></div><div class="scroll">гортай →</div></section>
+<section class="slide grid" id="s2"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">2/10</span></span></div><div class="inner"><h2>Реклама — це<br>не одна кнопка</h2><div class="sub">це шлях клієнтки від показу до оплати</div>
+<div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="flow"><div class="st" style="width:640px">Побачила рекламу в стрічці</div><div class="ar"></div><div class="st" style="width:590px">Перейшла в профіль</div><div class="ar"></div><div class="st" style="width:540px">Написала в Direct</div><div class="ar"></div><div class="st" style="width:490px">Записалась на процедуру</div><div class="ar"></div><div class="st d" style="width:440px">Прийшла й оплатила</div></div><span class="note">приклад: салон краси</span></div></div></section>
+<section class="slide photo" id="s3" style="background-image:url(img/blur1.jpg)"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">3/10</span></span></div><div class="inner"><h2>А тепер —<br>у цифрах</h2><div class="sub">на кожному кроці є своя метрика</div>
+<div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="nr"><div class="nb"><b>10 000</b>показів реклами</div><span></span></div><div class="gap"></div><div class="nr"><div class="nb"><b>150</b>перейшли в профіль</div><span class="mt">CTR 1,5%</span></div><div class="gap"></div><div class="nr"><div class="nb"><b>30</b>написали в Direct</div><span class="mt">20%</span></div><div class="gap"></div><div class="nr"><div class="nb"><b>10</b>записались</div><span class="mt">33%</span></div><div class="gap"></div><div class="nr"><div class="nb"><b>7</b>прийшли</div><span class="mt">70%</span></div><div class="foot">* цифри умовні · праворуч — скільки дійшли до наступного кроку</div></div></div></section>
+<section class="slide sky" id="s4"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">4/10</span></span></div><div class="inner"><span class="tag">злам 01</span><h2>Показали,<br>але не клікнули</h2><div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="leak"><div class="st">Показ реклами</div><div class="h"></div><div class="st d">гортають далі</div></div>
+<div class="down"><div class="v"><span>доходять одиниці</span></div><div class="ghost">Перехід у профіль</div></div>
+<div class="sign"><b>ознака:</b>CTR нижче 1%, дорогий клік</div><div class="why hand">чому так:</div><ul class="rs"><li><em>001</em>Креатив зливається зі стрічкою — його гортають</li><li><em>002</em>У перші 3 секунди незрозуміло, що пропонуєш</li><li><em>003</em>Реклама летить не тим людям або не в тих місцях</li></ul></div></div></section>
+<section class="slide photo b2" id="s5" style="background-image:url(img/blur2.jpg)"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">5/10</span></span></div><div class="inner"><span class="tag l">злам 02</span><h2>Перейшли,<br>але не написали</h2><div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="leak"><div class="st">Перехід у профіль</div><div class="h"></div><div class="st d">гортають далі</div></div>
+<div class="down"><div class="v"><span>доходять одиниці</span></div><div class="ghost">Повідомлення</div></div>
+<div class="sign"><b>ознака:</b>переходів багато, діалогів одиниці</div><div class="why hand">чому так:</div><ul class="rs"><li><em>001</em>Реклама обіцяє одне, а в профілі зовсім інше</li><li><em>002</em>Немає цін, робіт і відгуків в актуальному</li><li><em>003</em>Незрозуміло, куди писати і що саме</li></ul></div></div></section>
+<section class="slide grid" id="s6"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">6/10</span></span></div><div class="inner"><span class="tag">злам 03</span><h2>Написали,<br>але не записались</h2><div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="leak"><div class="st">Повідомлення</div><div class="h"></div><div class="st d">гортають далі</div></div>
+<div class="down"><div class="v"><span>доходять одиниці</span></div><div class="ghost">Запис</div></div>
+<div class="sign"><b>ознака:</b>діалоги є, записів майже немає</div><div class="why hand">чому так:</div><ul class="rs"><li><em>001</em>Відповідь через пів дня — вона вже в іншого майстра</li><li><em>002</em>На «скільки коштує» — лише сухе число</li><li><em>003</em>Немає наступного кроку: «є вільна п’ятниця?»</li></ul></div></div></section>
+<section class="slide sky" id="s7"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">7/10</span></span></div><div class="inner"><span class="tag">злам 04</span><h2>Записались,<br>але не прийшли</h2><div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="leak"><div class="st">Запис</div><div class="h"></div><div class="st d">гортають далі</div></div>
+<div class="down"><div class="v"><span>доходять одиниці</span></div><div class="ghost">Візит і оплата</div></div>
+<div class="sign"><b>ознака:</b>багато записів, мало візитів</div><div class="why hand">чому так:</div><ul class="rs"><li><em>001</em>Ніхто не нагадав за день до запису</li><li><em>002</em>Запис на дату через 2–3 тижні — плани змінились</li><li><em>003</em>Немає передоплати чи підтвердження</li></ul></div></div></section>
+<section class="slide photo" id="s8" style="background-image:url(img/blur1.jpg)"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">8/10</span></span></div><div class="inner"><h2>Таргет — тільки<br>перший крок</h2><div class="sub">далі клієнтку «доводить» твій профіль і сервіс</div>
+<div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="two"><div class="col"><h4>реклама</h4><div class="flow"><div class="st d" style="width:100%">Показ</div><div class="ar"></div><div class="st d" style="width:100%">Клік</div><div class="ar"></div><div class="st d" style="width:100%">Перехід</div></div></div><div class="col"><h4>твій бізнес</h4><div class="flow"><div class="st" style="width:100%">Профіль</div><div class="ar"></div><div class="st" style="width:100%">Переписка</div><div class="ar"></div><div class="st" style="width:100%">Запис і візит</div></div></div></div><div class="sign" style="margin-top:34px"><b>висновок:</b>якщо злам після кліку — новий креатив не врятує</div></div></div></section>
+<section class="slide sky" id="s9"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">9/10</span></span></div><div class="inner"><h2>Кожен злам<br>можна полагодити</h2><div class="sub">збережи — і перевір свою рекламу за цією схемою</div>
+<div class="win"><div class="dots"><span><i></i><i></i><i></i></span><b>×</b></div><div class="fx"><div class="st">01 · Не клікають</div><div class="h" style="height:3px;background:var(--dark)"></div><div class="st d">Новий креатив + тест офферів</div></div><div class="fx"><div class="st">02 · Не пишуть</div><div class="h" style="height:3px;background:var(--dark)"></div><div class="st d">Шапка, актуальне, ціни, кейси</div></div><div class="fx"><div class="st">03 · Не записуються</div><div class="h" style="height:3px;background:var(--dark)"></div><div class="st d">Відповідь до 15 хв + готові скрипти</div></div><div class="fx"><div class="st">04 · Не приходять</div><div class="h" style="height:3px;background:var(--dark)"></div><div class="st d">Нагадування за добу + передоплата</div></div><div class="hand" style="font-size:46px;color:var(--dark);margin-top:10px">підпишись, щоб не пропустити наступну серію</div></div></div></section>
+<section class="slide photo" id="s10" style="background-image:url(img/final.jpg)"><div class="top"><span>(01) @alyonatsymmer</span><span>аналітика · <span class="n">10/10</span></span></div><div class="fin"><span class="hand">а тепер чесно…</span><h3>Де твоя реклама ламається найчастіше?</h3>
+<p>Напиши номер у коментарях — підкажу, з чого почати</p><div class="opts"><span>01</span><span>02</span><span>03</span><span>04</span></div></div>
+<div class="save">збережи, щоб не загубити серію</div></section>
+</body></html>
