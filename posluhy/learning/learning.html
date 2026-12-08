@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Моє навчання</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{--accent:#a8d8f8;--gold:#c8a96a}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Roboto Condensed',sans-serif;color:#fff}
+  .story{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d0d0f;margin:0 auto 40px}
+  .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .blur{position:absolute;inset:-80px;background-size:cover;background-position:center;filter:blur(40px) brightness(.35)}
+  .shade{position:absolute;inset:0}
+  .panel{position:absolute;left:0;right:0;bottom:0;padding:300px 80px 170px;
+    background:linear-gradient(to top,rgba(12,12,14,.88) 0%,rgba(12,12,14,.78) 60%,rgba(12,12,14,.35) 85%,rgba(12,12,14,0) 100%)}
+  .label{font-weight:700;font-size:30px;letter-spacing:3px;text-transform:uppercase;color:var(--accent)}
+  h1{font-weight:700;font-size:84px;line-height:1.06;margin-top:20px;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--accent);font-size:1.15em}
+  .gold{color:var(--gold)}
+  .rule{width:120px;height:5px;background:var(--accent);opacity:.75;margin:32px 0 28px;border-radius:3px}
+  p.txt{font-size:40px;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+  p.txt + p.txt{margin-top:18px}
+  .soft{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:52px;line-height:1.2;color:var(--accent);margin-top:26px}
+  .quote{font-weight:800;font-size:64px;line-height:1.1;text-transform:uppercase}
+  .handle{position:absolute;left:80px;bottom:110px;font-size:30px;letter-spacing:1px;opacity:.9;display:flex;align-items:center;gap:12px}
+  .handle::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .shot{position:absolute;left:40px;right:40px;top:300px;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6);border:3px solid rgba(255,255,255,.12)}
+  .shot img{display:block;width:100%}
+  .top{position:absolute;left:80px;right:80px;top:120px}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="story" id="l1">
+  <img class="bg" src="hand.jpg" style="object-position:50% 20%">
+  <div class="panel">
+    <div class="label">Моє навчання таргету 📚</div>
+    <h1>Як проходили мої <span class="gold">3&nbsp;місяці</span> <em>навчання</em></h1>
+    <div class="rule"></div>
+    <p class="txt">Вечори з ноутбуком, уроки, конспекти і практика після кожного заняття.</p>
+    <p class="txt">Зняти сторіз, написати ідеї, запустити перший кабінет — кожне завдання крок за кроком прибирало страх.</p>
+    <div class="soft">не знання стримують, а страх — і його долаєш тільки дією ✨</div>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+<!-- 2 -->
+<section class="story" id="l2">
+  <div class="blur" style="background-image:url(strategy.jpg)"></div>
+  <div class="top">
+    <div class="label">Головне, що я винесла</div>
+  </div>
+  <div class="shot"><img src="strategy.jpg"></div>
+  <div class="panel" style="padding-top:120px;background:linear-gradient(to top,rgba(12,12,14,.92) 0%,rgba(12,12,14,.85) 75%,rgba(12,12,14,0) 100%)">
+    <h1 style="margin-top:0">Клієнт платить не за кнопки, а за <em>мислення</em></h1>
+    <div class="rule"></div>
+    <p class="txt">Тому перед будь-яким запуском я складаю стратегію: для кого реклама, що ми говоримо, з якою ціллю і бюджетом.</p>
+    <p class="txt">Без стратегії реклама — це просто злиті гроші.</p>
+    <div class="soft">дякую наставниці за це мислення 🤍</div>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+</body>
+</html>
