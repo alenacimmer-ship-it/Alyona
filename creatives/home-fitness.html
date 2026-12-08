@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Домашні тренування — сторіс</title>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;700;800&display=block" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #222; padding: 40px; }
+  .story { width: 1080px; height: 1920px; position: relative; overflow: hidden; color: #fff; font-family: Montserrat, sans-serif;
+    background: url(img/home-d.png) center / cover no-repeat; }
+  .shade { position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(28,14,8,.7) 0%, rgba(28,14,8,.45) 45%, rgba(28,14,8,0) 65%),
+      linear-gradient(180deg, rgba(28,14,8,.45) 0%, rgba(28,14,8,0) 22%, rgba(28,14,8,0) 75%, rgba(28,14,8,.6) 100%); }
+  .brand { position: absolute; top: 130px; left: 70px; font: 700 40px Oswald; letter-spacing: 6px; }
+  .brand span { color: #ff6a3d; }
+  .h1 { position: absolute; top: 300px; left: 60px; }
+  .h1 .box { display: inline-block; background: #ff6a3d; color: #fff; font: 700 140px/1 Oswald; text-transform: uppercase; padding: 18px 34px 26px; border-radius: 14px; box-shadow: 0 20px 50px rgba(255,106,61,.35); }
+  .h1 .line2 { font: 700 140px/1 Oswald; text-transform: uppercase; margin: 26px 0 0 10px; }
+  .h1 .line3 { font: 500 40px/1.35 Montserrat; margin: 30px 0 0 14px; color: #ffe8de; max-width: 560px; }
+  .list { position: absolute; top: 1010px; left: 60px; display: flex; flex-direction: column; gap: 28px; }
+  .item { display: flex; align-items: center; gap: 24px; background: rgba(20,10,6,.55); border: 2px solid rgba(255,106,61,.55); border-radius: 60px; padding: 14px 44px 14px 14px; font: 500 36px Montserrat; backdrop-filter: blur(6px); width: max-content; }
+  .item b { font-weight: 800; }
+  .item i { flex: none; width: 76px; height: 76px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ff8a63, #e3471c); display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(255,106,61,.5); }
+  .badge { position: absolute; top: 110px; right: 70px; width: 230px; height: 230px; border-radius: 50%; background: #fff; color: #1c0e08; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transform: rotate(10deg); box-shadow: 0 20px 50px rgba(0,0,0,.35); }
+  .badge b { font: 700 96px/0.9 Oswald; color: #ff6a3d; }
+  .badge span { font: 800 19px/1.25 Montserrat; letter-spacing: 0; text-transform: uppercase; }
+  .cta { position: absolute; top: 1580px; left: 60px; background: #ff6a3d; color: #fff; font: 700 60px Oswald; text-transform: uppercase; letter-spacing: 1px; padding: 26px 56px; border-radius: 14px; box-shadow: 0 20px 50px rgba(255,106,61,.45); }
+</style>
+</head>
+<body>
+<div class="story" id="story">
+  <div class="shade"></div>
+  <div class="brand">HOME<span>·</span>FIT</div>
+  <div class="h1">
+    <div class="box">Тренуйся</div>
+    <div class="line2">вдома</div>
+    <div class="line3">Без залу, черг і абонементів. У зручний для тебе час</div>
+  </div>
+  <div class="badge"><b>7</b><span>днів<br>безкоштовно</span></div>
+  <div class="list">
+    <div class="item"><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>20 хвилин</b> на день</span></div>
+    <div class="item"><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Без інвентарю</b></span></div>
+    <div class="item"><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Тренер онлайн</b> 24/7</span></div>
+    <div class="item"><i><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>План харчування</b> у подарунок</span></div>
+  </div>
+  <div class="cta">Почати безкоштовно</div>
+</div>
+</body>
+</html>
