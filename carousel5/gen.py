@@ -1,4 +1,4 @@
-NICK='@alyonatsymmer'; N=9
+NICK='@alyonatsymmer'; N=10
 css=open('style.css').read()
 o=['<!doctype html><html lang="uk"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"><style>'+css+'</style></head><body>']
 top=lambda n:f'<div class="nick">{NICK}</div><div class="num">{n:02d} / {N:02d}</div>'
@@ -22,14 +22,15 @@ for k,(t,s,ch,f) in enumerate(P):
     sec(k+3,'light',f'''<div class="body"><div class="pt"><div class="bignum">{k+1:02d}</div><span class="pill">{STG[k]}</span></div><h2>{t}</h2>
 <div class="sym"><span>симптом</span>{s}</div><div class="h5">перевір себе</div><ul class="cl">{li}</ul>
 <div class="fix"><span>що зробити</span>{f}</div></div>{foot}''')
-sec(7,'blue',f'''<div class="body"><span class="pill">чесно про таргет</span><h2 class="w">Хто за що відповідає</h2>
+sec(7,'photo','''<div class="panel" style="padding:44px 56px 50px"><span class="pill">важливо</span><h1 class="fin" style="font-size:70px;margin-top:28px">Реклама приводить людей. Клієнтами їх робиш ти</h1><div class="line"></div><div class="lead" style="font-size:34px">Тому перевіряти треба весь шлях, а не лише рекламний кабінет</div></div>''','arch.jpg')
+sec(8,'blue',f'''<div class="body"><span class="pill">чесно про таргет</span><h2 class="w">Хто за що відповідає</h2>
 <div class="cols"><div class="cbox a"><h4>таргетолог</h4><ul><li>Кому показати</li><li>Що показати</li><li>Скільки коштує клік</li><li>Тести й аналітика</li></ul></div>
 <div class="cbox b"><h4>твій бізнес</h4><ul><li>Профіль і ціни</li><li>Швидкість відповіді</li><li>Продаж у Direct</li><li>Сервіс і повторні візити</li></ul></div></div>
 <div class="cta">Якщо клієнти губляться після кліку — новий креатив чи аудиторія цього не виправлять</div></div>{foot}''')
 S=['Відкрий Ads Manager за останні 7–14 днів','Подивись CTR і ціну за клік','Порівняй кліки з кількістю нових діалогів','Порахуй, скільки діалогів стали записами']
 sl=''.join(f'<li><em>{i+1}</em>{s}</li>' for i,s in enumerate(S))+'<li class="end"><em>✓</em>Де найбільший обвал — з того і починай</li>'
-sec(8,'light',f'''<div class="body"><span class="pill">збережи</span><h2 style="margin-top:30px">Чек-ап за 10 хвилин</h2><ol class="steps">{sl}</ol></div>{foot}''')
-sec(9,'photo','''<div class="panel"><span class="pill">давай розберемо</span><h1 class="fin">Не знаєш, де губляться твої клієнти?</h1><div class="line"></div>
+sec(9,'light',f'''<div class="body"><span class="pill">збережи</span><h2 style="margin-top:30px">Чек-ап за 10 хвилин</h2><ol class="steps">{sl}</ol></div>{foot}''')
+sec(10,'photo','''<div class="panel"><span class="pill">давай розберемо</span><h1 class="fin">Не знаєш, де губляться твої клієнти?</h1><div class="line"></div>
 <div class="lead">Пиши в Direct — подивимось твою рекламу разом</div></div>''','final.jpg')
 o.append('</body></html>')
 open('carousel.html','w').write('\n'.join(o))
