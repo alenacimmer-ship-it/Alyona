@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Пост Послуги</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;500;700;800&family=Cormorant+Garamond:ital,wght@1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:12,12,14;--pill-bg:rgba(255,255,255,.92);--pill-text:#1a1a1a;--accent:#a8d8f8}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;font-family:'Roboto Condensed',sans-serif;color:#fff}
+  .story h1,.story p,.story li,.story .sub,.story .cta,.story .label,.story .handle{text-shadow:0 2px 16px rgba(0,0,0,.55)}
+  .story{position:relative;width:1080px;height:1920px;overflow:hidden;margin:0 auto 40px}
+  .story > img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .story::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.28);z-index:0}
+  .panel{z-index:1}
+
+  .panel{position:absolute;left:0;right:0;padding:0 80px}
+  .panel.bottom{bottom:0;padding-top:340px;padding-bottom:250px;
+    background:linear-gradient(to top,rgba(var(--navy),.72) 0%,rgba(var(--navy),.6) 60%,rgba(var(--navy),.3) 82%,rgba(var(--navy),0) 100%)}
+  .panel.top{top:0;padding-top:250px;padding-bottom:220px;
+    background:linear-gradient(to bottom,rgba(var(--navy),.74) 0%,rgba(var(--navy),.62) 62%,rgba(var(--navy),.3) 82%,rgba(var(--navy),0) 100%)}
+
+  .pill{display:inline-block;background:var(--pill-bg);color:var(--pill-text);font-weight:700;font-size:30px;
+    letter-spacing:4px;text-transform:uppercase;padding:16px 32px 15px;border-radius:44px}
+  h1{font-weight:700;font-size:84px;line-height:1.08;margin-top:38px;letter-spacing:-.3px}
+  h1 em{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--accent);font-size:1.18em;letter-spacing:0}
+  .sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--accent);font-size:44px;line-height:1.25;margin-top:22px}
+  .rule{width:120px;height:5px;background:var(--accent);opacity:.75;margin:38px 0 32px;border-radius:3px}
+  p.txt{font-size:40px;line-height:1.45}
+  p.txt + p.txt{margin-top:22px}
+  .label{font-weight:700;font-size:30px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+  ul.list{list-style:none}
+  ul.list li{font-weight:500;font-size:40px;line-height:1.28;padding:9px 0 9px 50px;position:relative}
+  ul.list li::before{content:"";position:absolute;left:4px;top:30px;width:22px;height:5px;border-radius:3px;background:var(--accent)}
+  p.note{font-size:31px;line-height:1.45;opacity:.88;margin-top:30px}
+  .cta{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;font-size:110px;line-height:1;color:var(--accent);margin-top:30px}
+  .cta + p.txt{margin-top:24px}
+  .word{display:inline-block;background:var(--pill-bg);color:var(--pill-text);font-weight:800;padding:2px 18px;border-radius:12px;letter-spacing:2px}
+
+  .handle{position:absolute;z-index:3;left:80px;bottom:170px;font-size:30px;letter-spacing:1px;opacity:.9;display:flex;align-items:center;gap:12px}
+  .handle::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--accent)}
+  .panel.top .handle{position:static;margin-top:34px}
+
+  .sticker{position:absolute;z-index:3;right:80px;width:230px;height:230px;border-radius:46px;background:#fff;
+    box-shadow:0 18px 40px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:24px;transform:rotate(6deg)}
+  .sticker img{max-width:100%;max-height:100%;display:block}
+  .sticker.full{padding:0;overflow:hidden}
+  .sticker.full img{width:100%;height:100%;object-fit:cover}
+
+  /* обкладинка хайлайту */
+  .cover{position:relative;width:1080px;height:1920px;margin:0 auto 40px;
+    background:radial-gradient(circle at 50% 50%,#3a3a3e 0%,#1e1e21 50%,#0f0f11 100%);display:flex;align-items:center;justify-content:center}
+  .cover .ring{width:560px;height:560px;border-radius:50%;border:5px solid var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .cover .t{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;font-size:150px;color:#fff;line-height:1}
+  .cover .s{font-weight:700;font-size:34px;letter-spacing:8px;text-transform:uppercase;color:var(--accent);margin-top:18px}
+  /* формат посту 4:5 */
+  .story{height:1350px}
+  .panel.bottom{padding-top:220px!important;padding-bottom:110px!important}
+  .panel.top{padding-top:90px!important;padding-bottom:160px!important}
+  .handle{bottom:50px!important}
+  .panel.top .handle{margin-top:24px}
+  h1{font-size:70px}
+  .sub{font-size:38px;margin-top:14px}
+  .rule{margin:26px 0 22px}
+  p.txt{font-size:34px}
+  ul.list li{font-size:33px;padding:6px 0 6px 46px}
+  ul.list li::before{top:25px}
+  p.note{font-size:27px;margin-top:20px}
+  .label{font-size:26px}
+  .cta{font-size:90px;margin-top:18px}
+  .sticker{width:200px;height:200px;border-radius:40px}
+</style>
+</head>
+<body>
+
+<!-- 1. Вступ -->
+<section class="story" id="st1">
+  <img class="bg" src="photos/laptop2.jpg" style="object-position:62% 15%">
+  <div class="sticker full" style="top:430px;width:180px;height:180px;border-radius:36px"><img src="photos/icon-meta.jpg"></div>
+  <div class="panel bottom">
+    <div class="label" style="margin-bottom:0">Мої послуги</div>
+    <h1 style="margin-top:22px">Чим я можу бути <em>корисна</em> твоєму бізнесу</h1>
+    <div class="rule"></div>
+    <p class="txt">Налаштовую таргетовану рекламу в Instagram і Facebook, щоб до тебе приходили нові клієнти, а не випадкові лайки.</p>
+    <p class="note">Три формати співпраці — гортай далі й обирай свій →</p>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+<!-- 2. Тест 14 днів -->
+<section class="story" id="st2">
+  <img class="bg" src="photos/coffee.jpg" style="object-position:50% 100%">
+  <div class="panel top">
+    <div class="label" style="margin-bottom:0">Формат 1 · тест 14 днів 🚀</div>
+    <h1 style="margin-top:22px">Хочеш <em>спробувати</em> таргет?</h1>
+    <div class="sub">для тих, хто ще не готовий одразу на місяць</div>
+    <div class="rule"></div>
+    <div class="label">Що входить</div>
+    <ul class="list">
+      <li>огляд твоєї ніші та конкурентів</li>
+      <li>стратегія під твою ціль</li>
+      <li>перевірка й налаштування кабінету</li>
+      <li>1–2 кампанії та тест креативів</li>
+      <li>звіт на 14-й день: ціна заявки і що далі</li>
+    </ul>
+    <p class="note">*Рекламний бюджет оплачується окремо.</p>
+    <div class="handle">@alyonatsymmer</div>
+  </div>
+  <div class="sticker" style="bottom:90px;right:80px"><img src="photos/icon-check.jpg"></div>
+</section>
+
+<!-- 3. Ведення -->
+<section class="story" id="st3" style="background:#141210">
+  <img class="bg" src="photos/selfie3.jpg" style="top:-330px;height:auto;bottom:auto;-webkit-mask-image:linear-gradient(to bottom,#000 72%,transparent 100%);mask-image:linear-gradient(to bottom,#000 72%,transparent 100%)">
+  <div class="sticker" style="top:330px"><img src="photos/icon-calc.jpg"></div>
+  <div class="panel bottom">
+    <div class="label" style="margin-bottom:0">Формат 2 · ведення на місяць 📊</div>
+    <h1 style="margin-top:22px">Потрібен <em>стабільний</em> потік заявок?</h1>
+    <div class="sub">для тих, хто готовий делегувати рекламу</div>
+    <div class="rule"></div>
+    <ul class="list">
+      <li>план і цілі на місяць</li>
+      <li>креативи з твоїх фото та відео</li>
+      <li>запуск, тести й щоденний контроль</li>
+      <li>оптимізація та масштабування</li>
+      <li>звіт щотижня + підсумок місяця</li>
+      <li>поради щодо профілю</li>
+    </ul>
+    <p class="note">*Рекламний бюджет оплачується окремо.</p>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+<!-- 4. Консультація -->
+<section class="story" id="st4">
+  <img class="bg" src="photos/work.jpg" style="object-position:50% 0%">
+  <div class="panel bottom">
+    <div class="label" style="margin-bottom:0">Формат 3 · консультація 💬</div>
+    <h1 style="margin-top:22px">Хочеш запускати рекламу <em>самостійно</em>?</h1>
+    <div class="sub">для тих, хто хоче розібратися й вести рекламу сам</div>
+    <div class="rule"></div>
+    <div class="label">Що входить</div>
+    <ul class="list">
+      <li>розбір твого бізнесу та профілю</li>
+      <li>підбір аудиторії та цілі реклами</li>
+      <li>покроковий план запуску</li>
+      <li>налаштування кабінету разом зі мною</li>
+      <li>відповіді на всі твої питання</li>
+    </ul>
+    <p class="note">Після консультації ти точно знатимеш, що й як запускати.</p>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+<!-- 5. Заклик -->
+<section class="story" id="st5">
+  <img class="bg" src="photos/intro.jpg" style="object-position:55% 12%">
+  <div class="sticker" style="top:470px"><img src="photos/icon-chat.jpg"></div>
+  <div class="panel bottom">
+    <div class="label" style="margin-bottom:0">Давай знайомитись 🤍</div>
+    <h1 style="margin-top:22px">Не знаєш, що тобі <em>підійде</em>?</h1>
+    <div class="cta">пиши в Direct</div>
+    <p class="txt">Надішли слово <span class="word">ТАРГЕТ</span> — розпитаю про твій бізнес і підкажу, з якого формату варто почати.</p>
+  </div>
+  <div class="handle">@alyonatsymmer</div>
+</section>
+
+<!-- Обкладинка хайлайту -->
+<section class="cover" id="cover">
+  <div class="ring"><div class="t">послуги</div><div class="s">таргет</div></div>
+</section>
+
+</body>
+</html>
