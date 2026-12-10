@@ -6,7 +6,7 @@ const path = require('path');
 const fs = require('fs');
 
 const SAFE = { top: 270, bottom: 1920 - 340, left: 60, right: 1080 - 60 };
-const files = ['stories.html', 'home-fitness.html', 'home-fitness-price.html'];
+const files = ['stories.html', 'home-fitness.html', 'home-fitness-price.html', 'kindergarten.html'];
 const guides = process.argv.includes('--guides');
 
 (async () => {
