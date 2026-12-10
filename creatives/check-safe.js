@@ -6,6 +6,8 @@ const path = require('path');
 const fs = require('fs');
 
 const SAFE = { top: 270, bottom: 1920 - 340, left: 60, right: 1080 - 60 };
+// Межі, які клієнт задав вручну для окремих креативів
+const OVERRIDE = { 'kindergarten-premium.html': { top: 180, bottom: 1720 } };
 const files = ['stories.html', 'home-fitness.html', 'home-fitness-price.html', 'kindergarten.html', 'kindergarten-premium.html'];
 const guides = process.argv.includes('--guides');
 
@@ -16,6 +18,7 @@ const guides = process.argv.includes('--guides');
   for (const f of files) {
     await page.goto('file://' + path.join(__dirname, f));
     await page.evaluate(() => document.fonts.ready);
+    const Z = { ...SAFE, ...(OVERRIDE[f] || {}) };
     const res = await page.evaluate((SAFE) => {
       const out = [];
       document.querySelectorAll('.story').forEach((story) => {
@@ -37,7 +40,7 @@ const guides = process.argv.includes('--guides');
         }
       });
       return out;
-    }, SAFE);
+    }, Z);
     res.forEach((l) => console.log(f, l));
     total += res.length;
     if (guides) {
